@@ -42,8 +42,8 @@ SYSTEM_PROMPT = (
     "front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、"
     "confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、"
     "cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action："
-    "前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、"
-    "画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。"
+    "前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；动作所必需的观察信息不确定、"
+    "或因模糊、遮挡无法判断必需字段时，cannot_judge 必须为 true，action 必须为停止。"
 )
 
 
@@ -146,6 +146,9 @@ def validate_result(value: dict[str, Any], expected_id: str) -> list[str]:
         errors.append("reason 超过 60 个字符")
     if value.get("cannot_judge") is True and action != "停止":
         errors.append("cannot_judge=true 时 action 必须为停止")
+    required_observations = ("front_obstacle",) if action == "前进" else (("front_obstacle", "left_open", "right_open") if action in ("左转", "右转") else ())
+    if any(value.get(field) is None for field in required_observations):
+        errors.append("动作必需的观察字段为未知，必须停止")
     reason = value.get("reason", "") if isinstance(value.get("reason"), str) else ""
     uncertainty_words = ("无法", "难以", "不确定", "受限", "不足", "未确认", "看不清")
     obstacle_words = ("有障碍", "存在障碍", "障碍物", "受阻", "遮挡", "堵住")
@@ -165,18 +168,40 @@ def validate_result(value: dict[str, Any], expected_id: str) -> list[str]:
 
 
 def derive_program_action(value: dict[str, Any], threshold: float = DEFAULT_CONFIDENCE_THRESHOLD) -> dict[str, Any]:
-    """根据模型观察字段由程序决定是否允许动作，模型 action 只作为建议保留。"""
-    confidence = value.get("confidence")
-    front, left, right = value.get("front_obstacle"), value.get("left_open"), value.get("right_open")
-    if value.get("cannot_judge") is True or not isinstance(confidence, (int, float)) or confidence < threshold:
-        return {"program_action": "停止", "execution_allowed": False, "policy_reason": "无法判断或置信度低于阈值"}
+    """只生成模拟建议：停止优先、必需观察未知时停止、动作冲突时停止。"""
+    def stop(reason, conflict=""):
+        return {"program_action": "停止", "execution_allowed": False,
+                "policy_reason": reason, "conflict_reason": conflict}
+    if not isinstance(value, dict):
+        return stop("模型结果不是对象")
+    errors = validate_result(value, value.get("image_id", ""))
+    if errors:
+        return stop("模型输出校验失败", "; ".join(errors))
+    action = value["action"]
+    if action == "停止":
+        return stop("模型建议停止，保持停止")
+    if not isinstance(threshold, (int, float)) or isinstance(threshold, bool) or not 0 <= threshold <= 1:
+        return stop("阈值无效")
+    if value["cannot_judge"] or value["confidence"] < threshold:
+        return stop("无法判断或置信度低于阈值")
+    front, left, right = value["front_obstacle"], value["left_open"], value["right_open"]
+    # 前进只依赖前方观察；转向依赖前方以及左右两侧观察。
+    required = (front,) if action == "前进" else (front, left, right)
+    if any(x is None for x in required):
+        return stop("动作必需的观察字段为未知", "必需字段为null，不能允许运动")
+    candidate = "停止"
     if front is False:
-        return {"program_action": "前进", "execution_allowed": True, "policy_reason": "程序确认前方无障碍"}
-    if front is True and left is True and right is not True:
-        return {"program_action": "左转", "execution_allowed": True, "policy_reason": "前方有障碍且左侧明确开阔"}
-    if front is True and right is True and left is not True:
-        return {"program_action": "右转", "execution_allowed": True, "policy_reason": "前方有障碍且右侧明确开阔"}
-    return {"program_action": "停止", "execution_allowed": False, "policy_reason": "左右关系或前方通路不够明确"}
+        candidate = "前进"
+    elif left is True and right is False:
+        candidate = "左转"
+    elif right is True and left is False:
+        candidate = "右转"
+    if candidate != action:
+        return stop("模型动作与当前模拟规则冲突，保持停止",
+                    f"模型建议{action}，规则候选{candidate}")
+    return {"program_action": candidate, "execution_allowed": True,
+            "policy_reason": "模型报告前方无障碍，满足当前模拟规则" if candidate == "前进" else "模型报告目标侧开阔，满足当前模拟规则",
+            "conflict_reason": ""}
 
 
 def fetch_model_info(base_url: str, api_key: str, model: str) -> dict[str, Any]:
@@ -192,7 +217,8 @@ def fetch_model_info(base_url: str, api_key: str, model: str) -> dict[str, Any]:
             "platform": "DeepSeek API（OpenAI-compatible Chat Completions）",
             "model_id": model,
             "model_name": record.get("name", "未知"),
-            "model_version": record.get("name", "未知"),
+            "version_evidence": "models.version" if record.get("version") else "未返回明确版本字段",
+            "model_version": record.get("version") or "未知",
             "input_modalities": record.get("input_modalities", []),
             "source": endpoint,
             "registry_record": record,
@@ -211,9 +237,12 @@ def fetch_model_info(base_url: str, api_key: str, model: str) -> dict[str, Any]:
 
 def call_model(path: Path, image_id: str, meta: dict[str, Any], *, api_key: str, base_url: str, model: str,
                timeout: int, retries: int = 3, retry_delay: float = 2.0,
-               confidence_threshold: float = DEFAULT_CONFIDENCE_THRESHOLD) -> RunRecord:
+               confidence_threshold: float = DEFAULT_CONFIDENCE_THRESHOLD, task: str = "") -> RunRecord:
     endpoint = base_url.rstrip("/") + "/chat/completions"
-    prompt = SYSTEM_PROMPT + f"\n本张图片的 image_id 必须是：{image_id}。"
+    if image_id == "06":
+        raise ValueError("06仅为全景参考，不参与测试")
+    prompt = SYSTEM_PROMPT + ("\n任务：" + task if task else "") + f"\n本张图片的 image_id 必须是：{image_id}。"
+    prompt += "\n前进必需front_obstacle=false；转向必需front_obstacle=true且左右字段均已知，仅目标侧为true。必需字段未知时停止。局部遮挡不代表所有方向未知，无法判断的观察填写null。confidence是自评而非安全概率。"
     prompt += "\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。"
     payload = {
         "model": model,
@@ -250,7 +279,7 @@ def call_model(path: Path, image_id: str, meta: dict[str, Any], *, api_key: str,
             image_path=str(path),
             scene_description=_meta("scene_description"),
             question=_meta("question"),
-            human_check=_meta("human_check"),
+            human_check="待核对",
             reference_answer=_meta("reference_answer"),
             notes=_meta("notes"),
             prompt=prompt,
@@ -269,6 +298,7 @@ def call_model(path: Path, image_id: str, meta: dict[str, Any], *, api_key: str,
         )
 
     raw_response = ""
+    http_status = None
     usage: dict[str, Any] | None = None
     delay = retry_delay
     attempts = max(1, retries)
@@ -395,6 +425,8 @@ def main() -> int:
         (p for p in args.input_dir.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS),
         key=lambda p: (int(re.match(r"\d+", p.stem).group()) if re.match(r"\d+", p.stem) else 999999, p.name),
     )
+    # 06 为场地全景资料，不参与模型测试，也不计入测试统计。
+    images = [p for p in images if image_number(p) != "06"]
     if args.limit > 0:
         images = images[: args.limit]
     if args.image_ids:

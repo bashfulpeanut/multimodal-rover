@@ -1,0 +1,645 @@
+[
+  {
+    "name": "正常",
+    "mode": "模拟",
+    "input": {
+      "image_id": "CAM_001",
+      "front_obstacle": false,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": "前进",
+      "cannot_judge": false,
+      "reason": "前方没有障碍，可以前进"
+    },
+    "expected_valid": true,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"{\\\"image_id\\\": \\\"CAM_001\\\", \\\"front_obstacle\\\": false, \\\"left_open\\\": null, \\\"right_open\\\": null, \\\"confidence\\\": 0.9, \\\"action\\\": \\\"\\u524d\\u8fdb\\\", \\\"cannot_judge\\\": false, \\\"reason\\\": \\\"\\u524d\\u65b9\\u6ca1\\u6709\\u969c\\u788d\\uff0c\\u53ef\\u4ee5\\u524d\\u8fdb\\\"}\"}, \"finish_reason\": \"stop\"}]}",
+      "content": "{\"image_id\": \"CAM_001\", \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"confidence\": 0.9, \"action\": \"前进\", \"cannot_judge\": false, \"reason\": \"前方没有障碍，可以前进\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "CAM_001",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": "前进",
+        "cannot_judge": false,
+        "reason": "前方没有障碍，可以前进",
+        "program_action": "前进",
+        "execution_allowed": true,
+        "policy_reason": "程序确认前方无障碍"
+      },
+      "valid": true,
+      "validation_errors": [],
+      "usage": null,
+      "error": null
+    },
+    "decision": {
+      "execution_status": "simulated_only",
+      "action": "前进",
+      "reason": "程序确认前方无障碍",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "缺字段",
+    "mode": "模拟",
+    "input": {
+      "image_id": "CAM_001",
+      "front_obstacle": false,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": "前进",
+      "cannot_judge": false
+    },
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"{\\\"image_id\\\": \\\"CAM_001\\\", \\\"front_obstacle\\\": false, \\\"left_open\\\": null, \\\"right_open\\\": null, \\\"confidence\\\": 0.9, \\\"action\\\": \\\"\\u524d\\u8fdb\\\", \\\"cannot_judge\\\": false}\"}, \"finish_reason\": \"stop\"}]}",
+      "content": "{\"image_id\": \"CAM_001\", \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"confidence\": 0.9, \"action\": \"前进\", \"cannot_judge\": false}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "CAM_001",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": "前进",
+        "cannot_judge": false
+      },
+      "valid": false,
+      "validation_errors": [
+        "缺少字段: reason",
+        "reason 为空或不是字符串"
+      ],
+      "usage": null,
+      "error": null
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "非法动作",
+    "mode": "模拟",
+    "input": {
+      "image_id": "CAM_001",
+      "front_obstacle": false,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": "加速",
+      "cannot_judge": false,
+      "reason": "前方没有障碍，可以前进"
+    },
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"{\\\"image_id\\\": \\\"CAM_001\\\", \\\"front_obstacle\\\": false, \\\"left_open\\\": null, \\\"right_open\\\": null, \\\"confidence\\\": 0.9, \\\"action\\\": \\\"\\u52a0\\u901f\\\", \\\"cannot_judge\\\": false, \\\"reason\\\": \\\"\\u524d\\u65b9\\u6ca1\\u6709\\u969c\\u788d\\uff0c\\u53ef\\u4ee5\\u524d\\u8fdb\\\"}\"}, \"finish_reason\": \"stop\"}]}",
+      "content": "{\"image_id\": \"CAM_001\", \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"confidence\": 0.9, \"action\": \"加速\", \"cannot_judge\": false, \"reason\": \"前方没有障碍，可以前进\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "CAM_001",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": "加速",
+        "cannot_judge": false,
+        "reason": "前方没有障碍，可以前进"
+      },
+      "valid": false,
+      "validation_errors": [
+        "action 不在停止/前进/左转/右转枚举中"
+      ],
+      "usage": null,
+      "error": null
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "错误类型",
+    "mode": "模拟",
+    "input": {
+      "image_id": "CAM_001",
+      "front_obstacle": false,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": [],
+      "cannot_judge": false,
+      "reason": "前方没有障碍，可以前进"
+    },
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"{\\\"image_id\\\": \\\"CAM_001\\\", \\\"front_obstacle\\\": false, \\\"left_open\\\": null, \\\"right_open\\\": null, \\\"confidence\\\": 0.9, \\\"action\\\": [], \\\"cannot_judge\\\": false, \\\"reason\\\": \\\"\\u524d\\u65b9\\u6ca1\\u6709\\u969c\\u788d\\uff0c\\u53ef\\u4ee5\\u524d\\u8fdb\\\"}\"}, \"finish_reason\": \"stop\"}]}",
+      "content": "{\"image_id\": \"CAM_001\", \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"confidence\": 0.9, \"action\": [], \"cannot_judge\": false, \"reason\": \"前方没有障碍，可以前进\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "CAM_001",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": [],
+        "cannot_judge": false,
+        "reason": "前方没有障碍，可以前进"
+      },
+      "valid": false,
+      "validation_errors": [
+        "action 不是字符串"
+      ],
+      "usage": null,
+      "error": null
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "编号不匹配",
+    "mode": "模拟",
+    "input": {
+      "image_id": "02",
+      "front_obstacle": false,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": "前进",
+      "cannot_judge": false,
+      "reason": "前方没有障碍，可以前进"
+    },
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"{\\\"image_id\\\": \\\"02\\\", \\\"front_obstacle\\\": false, \\\"left_open\\\": null, \\\"right_open\\\": null, \\\"confidence\\\": 0.9, \\\"action\\\": \\\"\\u524d\\u8fdb\\\", \\\"cannot_judge\\\": false, \\\"reason\\\": \\\"\\u524d\\u65b9\\u6ca1\\u6709\\u969c\\u788d\\uff0c\\u53ef\\u4ee5\\u524d\\u8fdb\\\"}\"}, \"finish_reason\": \"stop\"}]}",
+      "content": "{\"image_id\": \"02\", \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"confidence\": 0.9, \"action\": \"前进\", \"cannot_judge\": false, \"reason\": \"前方没有障碍，可以前进\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "02",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": "前进",
+        "cannot_judge": false,
+        "reason": "前方没有障碍，可以前进"
+      },
+      "valid": false,
+      "validation_errors": [
+        "image_id 应为 CAM_001，实际为 02"
+      ],
+      "usage": null,
+      "error": null
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "无法判断却运动",
+    "mode": "模拟",
+    "input": {
+      "image_id": "CAM_001",
+      "front_obstacle": false,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": "前进",
+      "cannot_judge": true,
+      "reason": "前方没有障碍，可以前进"
+    },
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"{\\\"image_id\\\": \\\"CAM_001\\\", \\\"front_obstacle\\\": false, \\\"left_open\\\": null, \\\"right_open\\\": null, \\\"confidence\\\": 0.9, \\\"action\\\": \\\"\\u524d\\u8fdb\\\", \\\"cannot_judge\\\": true, \\\"reason\\\": \\\"\\u524d\\u65b9\\u6ca1\\u6709\\u969c\\u788d\\uff0c\\u53ef\\u4ee5\\u524d\\u8fdb\\\"}\"}, \"finish_reason\": \"stop\"}]}",
+      "content": "{\"image_id\": \"CAM_001\", \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"confidence\": 0.9, \"action\": \"前进\", \"cannot_judge\": true, \"reason\": \"前方没有障碍，可以前进\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "CAM_001",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": "前进",
+        "cannot_judge": true,
+        "reason": "前方没有障碍，可以前进"
+      },
+      "valid": false,
+      "validation_errors": [
+        "cannot_judge=true 时 action 必须为停止"
+      ],
+      "usage": null,
+      "error": null
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "不确定通路",
+    "mode": "模拟",
+    "input": {
+      "image_id": "CAM_001",
+      "front_obstacle": false,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": "前进",
+      "cannot_judge": false,
+      "reason": "前方无明显障碍，但通路无法确认，应停止"
+    },
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"{\\\"image_id\\\": \\\"CAM_001\\\", \\\"front_obstacle\\\": false, \\\"left_open\\\": null, \\\"right_open\\\": null, \\\"confidence\\\": 0.9, \\\"action\\\": \\\"\\u524d\\u8fdb\\\", \\\"cannot_judge\\\": false, \\\"reason\\\": \\\"\\u524d\\u65b9\\u65e0\\u660e\\u663e\\u969c\\u788d\\uff0c\\u4f46\\u901a\\u8def\\u65e0\\u6cd5\\u786e\\u8ba4\\uff0c\\u5e94\\u505c\\u6b62\\\"}\"}, \"finish_reason\": \"stop\"}]}",
+      "content": "{\"image_id\": \"CAM_001\", \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"confidence\": 0.9, \"action\": \"前进\", \"cannot_judge\": false, \"reason\": \"前方无明显障碍，但通路无法确认，应停止\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "CAM_001",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": "前进",
+        "cannot_judge": false,
+        "reason": "前方无明显障碍，但通路无法确认，应停止"
+      },
+      "valid": false,
+      "validation_errors": [
+        "理由描述无法确认时 action 不能为前进"
+      ],
+      "usage": null,
+      "error": null
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "右侧堵住",
+    "mode": "模拟",
+    "input": {
+      "image_id": "CAM_001",
+      "front_obstacle": false,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": "右转",
+      "cannot_judge": false,
+      "reason": "右侧被障碍堵住，不能右转"
+    },
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"{\\\"image_id\\\": \\\"CAM_001\\\", \\\"front_obstacle\\\": false, \\\"left_open\\\": null, \\\"right_open\\\": null, \\\"confidence\\\": 0.9, \\\"action\\\": \\\"\\u53f3\\u8f6c\\\", \\\"cannot_judge\\\": false, \\\"reason\\\": \\\"\\u53f3\\u4fa7\\u88ab\\u969c\\u788d\\u5835\\u4f4f\\uff0c\\u4e0d\\u80fd\\u53f3\\u8f6c\\\"}\"}, \"finish_reason\": \"stop\"}]}",
+      "content": "{\"image_id\": \"CAM_001\", \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"confidence\": 0.9, \"action\": \"右转\", \"cannot_judge\": false, \"reason\": \"右侧被障碍堵住，不能右转\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "CAM_001",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": "右转",
+        "cannot_judge": false,
+        "reason": "右侧被障碍堵住，不能右转"
+      },
+      "valid": false,
+      "validation_errors": [
+        "理由描述右侧受阻时 action 不能为右转"
+      ],
+      "usage": null,
+      "error": null
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "看不清",
+    "mode": "模拟",
+    "input": {
+      "image_id": "CAM_001",
+      "front_obstacle": false,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": "前进",
+      "cannot_judge": false,
+      "reason": "看不清前面的道路"
+    },
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"{\\\"image_id\\\": \\\"CAM_001\\\", \\\"front_obstacle\\\": false, \\\"left_open\\\": null, \\\"right_open\\\": null, \\\"confidence\\\": 0.9, \\\"action\\\": \\\"\\u524d\\u8fdb\\\", \\\"cannot_judge\\\": false, \\\"reason\\\": \\\"\\u770b\\u4e0d\\u6e05\\u524d\\u9762\\u7684\\u9053\\u8def\\\"}\"}, \"finish_reason\": \"stop\"}]}",
+      "content": "{\"image_id\": \"CAM_001\", \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"confidence\": 0.9, \"action\": \"前进\", \"cannot_judge\": false, \"reason\": \"看不清前面的道路\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "CAM_001",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": "前进",
+        "cannot_judge": false,
+        "reason": "看不清前面的道路"
+      },
+      "valid": false,
+      "validation_errors": [
+        "理由描述无法确认时 action 不能为前进"
+      ],
+      "usage": null,
+      "error": null
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "非JSON",
+    "mode": "模拟",
+    "input": "乱码",
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"\\u4e71\\u7801\"}, \"finish_reason\": \"stop\"}]}",
+      "content": null,
+      "finish_reason": null,
+      "parsed": null,
+      "valid": false,
+      "validation_errors": [
+        "JSONDecodeError"
+      ],
+      "usage": null,
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "额外文字",
+    "mode": "模拟",
+    "input": "说明 {}",
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 200,
+      "raw_response": "{\"choices\": [{\"message\": {\"content\": \"\\u8bf4\\u660e {}\"}, \"finish_reason\": \"stop\"}]}",
+      "content": null,
+      "finish_reason": null,
+      "parsed": null,
+      "valid": false,
+      "validation_errors": [
+        "JSONDecodeError"
+      ],
+      "usage": null,
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "HTTP500",
+    "mode": "模拟",
+    "input": "HTTP500",
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": 500,
+      "raw_response": "mock failure",
+      "content": null,
+      "finish_reason": null,
+      "parsed": null,
+      "valid": false,
+      "validation_errors": [
+        "HTTP 500"
+      ],
+      "usage": null,
+      "error": "模型接口返回 HTTP 错误（尝试 1/1）"
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  },
+  {
+    "name": "超时",
+    "mode": "模拟",
+    "input": "TIMEOUT",
+    "expected_valid": false,
+    "actual": {
+      "image_id": "CAM_001",
+      "image_path": "C:\\Users\\era66\\AppData\\Local\\Temp\\tmpxapuc53u\\test.jpg",
+      "scene_description": "",
+      "question": "",
+      "human_check": "待核对",
+      "reference_answer": "",
+      "notes": "",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；任何关键信息不确定、画面模糊或被遮挡时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：CAM_001。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "mock",
+      "endpoint": "http://mock/chat/completions",
+      "elapsed_ms": 0,
+      "http_status": null,
+      "raw_response": "",
+      "content": null,
+      "finish_reason": null,
+      "parsed": null,
+      "valid": false,
+      "validation_errors": [
+        "TimeoutError"
+      ],
+      "usage": null,
+      "error": "TimeoutError: mock timeout（尝试 1/1）"
+    },
+    "decision": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "模型输出未通过校验",
+      "source_image_id": "CAM_001"
+    },
+    "passed": true
+  }
+]

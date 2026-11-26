@@ -1,0 +1,16 @@
+计算平台需求初稿 待谭圣喆确认
+候选 Qwen2.5-VL-3B-Instruct，约3B级；官方模型卡提供Transformers和vLLM示例。
+https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct
+FP16/BF16路径依赖硬件与框架；INT8/INT4作为候选量化路径，具体权重、算子、ARM64与GPU支持未验证，不声称Jetson可直接运行。
+候选系统基线 Jetson Orin + JetPack6.2：Ubuntu22.04、CUDA12.6、TensorRT10.3。此为NVIDIA系统资料支持，不是该模型部署认证；实际板卡和载板未提供。
+https://developer.nvidia.com/embedded/jetpack-sdk-62
+
+内存初算（规划假设，不是实测）
+按30亿参数：FP16权重约6GB、INT8约3GB、INT4约1.5GB，未计量化元数据及不量化组件。
+额外预算：系统和服务2至3GB、激活和视觉工作区1至3GB、KV缓存0.5至2GB。
+合计粗估FP16为9.5至14GB、INT4为5至9.5GB；实际参数量、图像token、上下文、框架可能使其更高。
+KV缓存估算式：2×层数×序列长度×KV头数×头维度×每元素字节数×批大小。
+Jetson采用共享内存，不能把系统内存和GPU内存当成两份独立容量。8GB是否足够必须实测；不能仅据权重文件大小批准采购。
+
+确认清单：完整套件与载板、JetPack兼容、ARM64推理框架安装、摄像头格式与RGB转换、分辨率、加载和推理峰值、短上下文延迟、日志空间、散热供电。现有JPEG转模型输入已通过API；实时摄像头与本地模型未测。
+交接：请谭圣喆确认板卡与供电安装；请傅鏻颉确认单图接口、valid/执行策略和错误停止。当前仅备好交接材料，未代替本人确认。

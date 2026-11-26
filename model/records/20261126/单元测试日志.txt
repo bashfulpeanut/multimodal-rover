@@ -1,0 +1,20 @@
+test_action_type_is_checked_before_membership (test_vision_action_checker.ContractTests.test_action_type_is_checked_before_membership) ... ok
+test_cannot_judge_must_stop (test_vision_action_checker.ContractTests.test_cannot_judge_must_stop) ... ok
+test_code_fence_is_allowed (test_vision_action_checker.ContractTests.test_code_fence_is_allowed) ... ok
+test_confidence_range_is_checked (test_vision_action_checker.ContractTests.test_confidence_range_is_checked) ... ok
+test_image_id_mismatch (test_vision_action_checker.ContractTests.test_image_id_mismatch) ... ok
+test_invalid_action (test_vision_action_checker.ContractTests.test_invalid_action) ... ok
+test_missing_field (test_vision_action_checker.ContractTests.test_missing_field) ... ok
+test_negative_obstacle_phrase_allows_forward (test_vision_action_checker.ContractTests.test_negative_obstacle_phrase_allows_forward) ... ok
+test_observation_type_is_checked (test_vision_action_checker.ContractTests.test_observation_type_is_checked) ... ok
+test_policy_forward (test_vision_action_checker.ContractTests.test_policy_forward) ... ok
+test_policy_low_confidence_stops (test_vision_action_checker.ContractTests.test_policy_low_confidence_stops) ... ok
+test_policy_turn (test_vision_action_checker.ContractTests.test_policy_turn) ... ok
+test_strict_json_rejects_extra_text (test_vision_action_checker.ContractTests.test_strict_json_rejects_extra_text) ... ok
+test_uncertain_forward_is_rejected (test_vision_action_checker.ContractTests.test_uncertain_forward_is_rejected) ... ok
+test_valid_result (test_vision_action_checker.ContractTests.test_valid_result) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK

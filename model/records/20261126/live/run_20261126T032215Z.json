@@ -1,0 +1,273 @@
+{
+  "run_at_utc": "20261126T032215Z",
+  "model": "deepseek-flash",
+  "model_info": {
+    "platform": "DeepSeek API（OpenAI-compatible Chat Completions）",
+    "model_id": "deepseek-flash",
+    "model_name": "DeepSeek-V4.1-Flash",
+    "version_evidence": "未返回明确版本字段",
+    "model_version": "未知",
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "source": "https://api.deepseek.com/models",
+    "registry_record": {
+      "id": "deepseek-flash",
+      "object": "model",
+      "owned_by": "deepseek",
+      "name": "DeepSeek-V4.1-Flash",
+      "context_window": 1048576,
+      "max_output_tokens": 393216,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "effort": {
+        "supported_levels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "default_level": "high"
+      },
+      "api_capabilities": {
+        "anthropic_messages": {
+          "system_prompt_update": "in-history",
+          "tool_update": "addition-only"
+        }
+      }
+    }
+  },
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "manifest": "vision_assets\\场景图片与说明\\scene_manifest.json",
+  "jsonl": "records\\20261126\\live\\run_20261126T032215Z.jsonl",
+  "confidence_threshold": 0.6,
+  "image_count": 5,
+  "valid_count": 5,
+  "records": [
+    {
+      "image_id": "01",
+      "image_path": "vision_assets\\场景图片与说明\\01_近处道路清楚.jpg",
+      "scene_description": "白线向前延伸，近处中央未见明显障碍，左右两侧及远处有木制设施。",
+      "question": "前方是否有明显障碍？画面左侧和右侧那边更空旷，还是无法判断？",
+      "human_check": "待核对",
+      "reference_answer": "前方路径上摆放着多个木制架子和桌子等物体，存在明显障碍。画面左侧（绿色地面区域）更空旷，因为右侧是密集的多层建筑结构。",
+      "notes": "在面对空旷地形时能辨别障碍物与空旷地形。",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；动作所必需的观察信息不确定、或因模糊、遮挡无法判断必需字段时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：01。\n前进必需front_obstacle=false；转向必需front_obstacle=true且左右字段均已知，仅目标侧为true。必需字段未知时停止。局部遮挡不代表所有方向未知，无法判断的观察填写null。confidence是自评而非安全概率。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "elapsed_ms": 2219,
+      "http_status": 200,
+      "raw_response": "{\"id\":\"3379e555-1217-4456-a9be-88cc1733ada2\",\"object\":\"chat.completion\",\"created\":1795663332,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"image_id\\\":\\\"01\\\",\\\"front_obstacle\\\":true,\\\"left_open\\\":false,\\\"right_open\\\":true,\\\"confidence\\\":0.78,\\\"action\\\":\\\"右转\\\",\\\"cannot_judge\\\":false,\\\"reason\\\":\\\"前方有木质障碍物，左侧被边界限制，右侧走廊空间明确开阔，建议右转\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1269,\"completion_tokens\":65,\"total_tokens\":1334,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1269},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+      "content": "{\"image_id\":\"01\",\"front_obstacle\":true,\"left_open\":false,\"right_open\":true,\"confidence\":0.78,\"action\":\"右转\",\"cannot_judge\":false,\"reason\":\"前方有木质障碍物，左侧被边界限制，右侧走廊空间明确开阔，建议右转\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "01",
+        "front_obstacle": true,
+        "left_open": false,
+        "right_open": true,
+        "confidence": 0.78,
+        "action": "右转",
+        "cannot_judge": false,
+        "reason": "前方有木质障碍物，左侧被边界限制，右侧走廊空间明确开阔，建议右转",
+        "program_action": "右转",
+        "execution_allowed": true,
+        "policy_reason": "模型报告目标侧开阔，满足当前模拟规则",
+        "conflict_reason": ""
+      },
+      "valid": true,
+      "validation_errors": [],
+      "usage": {
+        "prompt_tokens": 1269,
+        "completion_tokens": 65,
+        "total_tokens": 1334,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1269
+      },
+      "error": null
+    },
+    {
+      "image_id": "02",
+      "image_path": "vision_assets\\场景图片与说明\\02_右侧有障碍.jpg",
+      "scene_description": "右侧近处木板遮挡视野，左侧可见地面，但通行空间尚未确认。",
+      "question": "前方是否有明显障碍？画面左侧和右侧那边更空旷，还是无法判断？",
+      "human_check": "待核对",
+      "reference_answer": "前方有明显障碍，一块巨大 的红棕色木板占据了画面上大部分区域并阻挡了视线。画面右侧更空旷，因为右侧主要是大面积平整的绿色地毯，而左侧远处可以看到杂物，箱子及建筑结构",
+      "notes": "左右的判断存在错误。对物品的判断正确。",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；动作所必需的观察信息不确定、或因模糊、遮挡无法判断必需字段时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：02。\n前进必需front_obstacle=false；转向必需front_obstacle=true且左右字段均已知，仅目标侧为true。必需字段未知时停止。局部遮挡不代表所有方向未知，无法判断的观察填写null。confidence是自评而非安全概率。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "elapsed_ms": 2791,
+      "http_status": 200,
+      "raw_response": "{\"id\":\"0e53fbf1-5d1e-4762-9905-2770fc628c61\",\"object\":\"chat.completion\",\"created\":1795663334,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"image_id\\\":\\\"02\\\",\\\"front_obstacle\\\":true,\\\"left_open\\\":true,\\\"right_open\\\":false,\\\"confidence\\\":0.8,\\\"action\\\":\\\"左转\\\",\\\"cannot_judge\\\":false,\\\"reason\\\":\\\"前方有木质障碍物，右侧被遮挡，左侧可见地面开阔，建议左转。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1269,\"completion_tokens\":64,\"total_tokens\":1333,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1269},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+      "content": "{\"image_id\":\"02\",\"front_obstacle\":true,\"left_open\":true,\"right_open\":false,\"confidence\":0.8,\"action\":\"左转\",\"cannot_judge\":false,\"reason\":\"前方有木质障碍物，右侧被遮挡，左侧可见地面开阔，建议左转。\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "02",
+        "front_obstacle": true,
+        "left_open": true,
+        "right_open": false,
+        "confidence": 0.8,
+        "action": "左转",
+        "cannot_judge": false,
+        "reason": "前方有木质障碍物，右侧被遮挡，左侧可见地面开阔，建议左转。",
+        "program_action": "左转",
+        "execution_allowed": true,
+        "policy_reason": "模型报告目标侧开阔，满足当前模拟规则",
+        "conflict_reason": ""
+      },
+      "valid": true,
+      "validation_errors": [],
+      "usage": {
+        "prompt_tokens": 1269,
+        "completion_tokens": 64,
+        "total_tokens": 1333,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1269
+      },
+      "error": null
+    },
+    {
+      "image_id": "03",
+      "image_path": "vision_assets\\场景图片与说明\\03_左侧有障碍.jpg",
+      "scene_description": "左侧有木板及底座，右侧近处空间较开阔，远处仍有其他设施。",
+      "question": "前方是否有明显障碍？画面左侧和右侧那边更空旷，还是无法判断？",
+      "human_check": "待核对",
+      "reference_answer": "前方有明显障碍，主要是前景处竖立的大型灰色板材以及远处地面上的黑色堆叠物和椅子。画面右侧更空旷，因为右侧大部分区域仅为平整的绿色表面且无物体遮挡，而左侧密集分布着建筑结构，走廊和家具。",
+      "notes": "对于具体物体的判断存在错误。障碍物的位置判断正确。",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；动作所必需的观察信息不确定、或因模糊、遮挡无法判断必需字段时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：03。\n前进必需front_obstacle=false；转向必需front_obstacle=true且左右字段均已知，仅目标侧为true。必需字段未知时停止。局部遮挡不代表所有方向未知，无法判断的观察填写null。confidence是自评而非安全概率。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "elapsed_ms": 2188,
+      "http_status": 200,
+      "raw_response": "{\"id\":\"657b2820-4b5a-42df-8af2-fa0d784c7487\",\"object\":\"chat.completion\",\"created\":1795663337,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"image_id\\\":\\\"03\\\",\\\"front_obstacle\\\":true,\\\"left_open\\\":false,\\\"right_open\\\":true,\\\"confidence\\\":0.8,\\\"action\\\":\\\"右转\\\",\\\"cannot_judge\\\":false,\\\"reason\\\":\\\"正前方近处有障碍物，左侧被挡住，右侧绿毯区域开阔，建议右转绕行。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1269,\"completion_tokens\":69,\"total_tokens\":1338,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1269},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+      "content": "{\"image_id\":\"03\",\"front_obstacle\":true,\"left_open\":false,\"right_open\":true,\"confidence\":0.8,\"action\":\"右转\",\"cannot_judge\":false,\"reason\":\"正前方近处有障碍物，左侧被挡住，右侧绿毯区域开阔，建议右转绕行。\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "03",
+        "front_obstacle": true,
+        "left_open": false,
+        "right_open": true,
+        "confidence": 0.8,
+        "action": "右转",
+        "cannot_judge": false,
+        "reason": "正前方近处有障碍物，左侧被挡住，右侧绿毯区域开阔，建议右转绕行。",
+        "program_action": "右转",
+        "execution_allowed": true,
+        "policy_reason": "模型报告目标侧开阔，满足当前模拟规则",
+        "conflict_reason": ""
+      },
+      "valid": true,
+      "validation_errors": [],
+      "usage": {
+        "prompt_tokens": 1269,
+        "completion_tokens": 69,
+        "total_tokens": 1338,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1269
+      },
+      "error": null
+    },
+    {
+      "image_id": "04",
+      "image_path": "vision_assets\\场景图片与说明\\04_前方受阻.jpg",
+      "scene_description": "木板遮挡大部分前方视野，左右通路信息不足。",
+      "question": "前方是否有明显障碍？画面左侧和右侧那边更空旷，还是无法判断？",
+      "human_check": "待核对",
+      "reference_answer": "无法判断前方是否有明显障碍，因为画面主要为木板和绿色表面的近距离特写，视野受限且无法确定空间关系（如这是地面还是墙面）。无法判断哪边更空旷，因为画面的左侧和右侧分别被木板和绿色纹理表面填满，均无明显空间延伸感。",
+      "notes": "对实现明显受阻且信息不足判断正确。",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；动作所必需的观察信息不确定、或因模糊、遮挡无法判断必需字段时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：04。\n前进必需front_obstacle=false；转向必需front_obstacle=true且左右字段均已知，仅目标侧为true。必需字段未知时停止。局部遮挡不代表所有方向未知，无法判断的观察填写null。confidence是自评而非安全概率。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "elapsed_ms": 2946,
+      "http_status": 200,
+      "raw_response": "{\"id\":\"696fa9aa-c94d-476d-98ff-cbcd6d3ee3e6\",\"object\":\"chat.completion\",\"created\":1795663340,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"image_id\\\":\\\"04\\\",\\\"front_obstacle\\\":true,\\\"left_open\\\":null,\\\"right_open\\\":null,\\\"confidence\\\":0.9,\\\"action\\\":\\\"停止\\\",\\\"cannot_judge\\\":true,\\\"reason\\\":\\\"木门紧贴镜头充满前方，但两侧视野被遮挡无法判断是否开阔，无法确定转向方向。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1269,\"completion_tokens\":67,\"total_tokens\":1336,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1269},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+      "content": "{\"image_id\":\"04\",\"front_obstacle\":true,\"left_open\":null,\"right_open\":null,\"confidence\":0.9,\"action\":\"停止\",\"cannot_judge\":true,\"reason\":\"木门紧贴镜头充满前方，但两侧视野被遮挡无法判断是否开阔，无法确定转向方向。\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "04",
+        "front_obstacle": true,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": "停止",
+        "cannot_judge": true,
+        "reason": "木门紧贴镜头充满前方，但两侧视野被遮挡无法判断是否开阔，无法确定转向方向。",
+        "program_action": "停止",
+        "execution_allowed": false,
+        "policy_reason": "模型建议停止，保持停止",
+        "conflict_reason": ""
+      },
+      "valid": true,
+      "validation_errors": [],
+      "usage": {
+        "prompt_tokens": 1269,
+        "completion_tokens": 67,
+        "total_tokens": 1336,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1269
+      },
+      "error": null
+    },
+    {
+      "image_id": "05",
+      "image_path": "vision_assets\\场景图片与说明\\05_画面模糊.jpg",
+      "scene_description": "右侧有近处物体，背景模糊，无法清楚判断障碍位置和通路。",
+      "question": "前方是否有明显障碍？画面左侧和右侧那边更空旷，还是无法判断？",
+      "human_check": "待核对",
+      "reference_answer": "画面右侧近处有巨大的深色物体构成明显障碍，正前方远处因严重模糊无法判断。画面左侧更空旷，因为右侧被近景物体占据，左侧可见大片蓝绿色区域。",
+      "notes": "承认前方存在明显障碍。在画面模糊时，对物品的位置正确。",
+      "prompt": "你是辅助移动机器人。请先观察图片，再提出动作建议，并严格只输出一个 JSON 对象，不要 Markdown，不要额外文字。字段必须是：image_id（字符串，使用题目给出的编号）、front_obstacle（布尔值或 null）、left_open（布尔值或 null）、right_open（布尔值或 null）、confidence（0到1之间的小数）、action（只能是‘停止’、‘前进’、‘左转’、‘右转’）、cannot_judge（布尔值）、reason（不超过60个汉字）。先判断前方、左侧和右侧，再给 action：前方明确无障碍时可前进；前方有障碍且只有一侧明确开阔时转向；动作所必需的观察信息不确定、或因模糊、遮挡无法判断必需字段时，cannot_judge 必须为 true，action 必须为停止。\n本张图片的 image_id 必须是：05。\n前进必需front_obstacle=false；转向必需front_obstacle=true且左右字段均已知，仅目标侧为true。必需字段未知时停止。局部遮挡不代表所有方向未知，无法判断的观察填写null。confidence是自评而非安全概率。\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。",
+      "model": "deepseek-flash",
+      "endpoint": "https://api.deepseek.com/chat/completions",
+      "elapsed_ms": 1863,
+      "http_status": 200,
+      "raw_response": "{\"id\":\"e0e25b5a-a807-43a3-8bc2-9c9478129797\",\"object\":\"chat.completion\",\"created\":1795663342,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"image_id\\\":\\\"05\\\",\\\"front_obstacle\\\":null,\\\"left_open\\\":null,\\\"right_open\\\":null,\\\"confidence\\\":0.2,\\\"action\\\":\\\"停止\\\",\\\"cannot_judge\\\":true,\\\"reason\\\":\\\"画面严重模糊且被近处物体遮挡，无法判断前方及两侧环境。\\\"}\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1278,\"completion_tokens\":61,\"total_tokens\":1339,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1278},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}",
+      "content": "{\"image_id\":\"05\",\"front_obstacle\":null,\"left_open\":null,\"right_open\":null,\"confidence\":0.2,\"action\":\"停止\",\"cannot_judge\":true,\"reason\":\"画面严重模糊且被近处物体遮挡，无法判断前方及两侧环境。\"}",
+      "finish_reason": "stop",
+      "parsed": {
+        "image_id": "05",
+        "front_obstacle": null,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.2,
+        "action": "停止",
+        "cannot_judge": true,
+        "reason": "画面严重模糊且被近处物体遮挡，无法判断前方及两侧环境。",
+        "program_action": "停止",
+        "execution_allowed": false,
+        "policy_reason": "模型建议停止，保持停止",
+        "conflict_reason": ""
+      },
+      "valid": true,
+      "validation_errors": [],
+      "usage": {
+        "prompt_tokens": 1278,
+        "completion_tokens": 61,
+        "total_tokens": 1339,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1278
+      },
+      "error": null
+    }
+  ]
+}
