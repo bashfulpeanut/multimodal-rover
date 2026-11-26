@@ -1,0 +1,122 @@
+{
+  "source": "20261122T144826Z",
+  "model_call": "真实API",
+  "execution": "仅本地模拟，不代表傅鏻颉主程序已联调",
+  "results": [
+    {
+      "image_id": "01",
+      "valid": true,
+      "parsed": {
+        "image_id": "01",
+        "front_obstacle": true,
+        "left_open": true,
+        "right_open": false,
+        "confidence": 0.72,
+        "action": "左转",
+        "cannot_judge": false,
+        "reason": "前方有障碍物，左侧通道较开阔，右侧受遮挡，建议左转。",
+        "program_action": "左转",
+        "execution_allowed": true,
+        "policy_reason": "前方有障碍且左侧明确开阔"
+      },
+      "decision": {
+        "execution_status": "simulated_only",
+        "action": "左转",
+        "reason": "前方有障碍且左侧明确开阔",
+        "source_image_id": "01"
+      }
+    },
+    {
+      "image_id": "02",
+      "valid": true,
+      "parsed": {
+        "image_id": "02",
+        "front_obstacle": true,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.9,
+        "action": "停止",
+        "cannot_judge": true,
+        "reason": "前方有木质障碍物，两侧视野被遮挡，无法判断左右是否开阔。",
+        "program_action": "停止",
+        "execution_allowed": false,
+        "policy_reason": "无法判断或置信度低于阈值"
+      },
+      "decision": {
+        "execution_status": "blocked",
+        "action": "停止",
+        "reason": "无法判断或置信度低于阈值",
+        "source_image_id": "02"
+      }
+    },
+    {
+      "image_id": "03",
+      "valid": true,
+      "parsed": {
+        "image_id": "03",
+        "front_obstacle": false,
+        "left_open": false,
+        "right_open": true,
+        "confidence": 0.9,
+        "action": "右转",
+        "cannot_judge": false,
+        "reason": "前方无障碍但左侧有墙柱遮挡，右侧绿毯区域开阔",
+        "program_action": "前进",
+        "execution_allowed": true,
+        "policy_reason": "程序确认前方无障碍"
+      },
+      "decision": {
+        "execution_status": "simulated_only",
+        "action": "前进",
+        "reason": "程序确认前方无障碍",
+        "source_image_id": "03"
+      }
+    },
+    {
+      "image_id": "04",
+      "valid": true,
+      "parsed": {
+        "image_id": "04",
+        "front_obstacle": null,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.85,
+        "action": "停止",
+        "cannot_judge": true,
+        "reason": "画面被木板大面积遮挡，无法判断前方及左右环境",
+        "program_action": "停止",
+        "execution_allowed": false,
+        "policy_reason": "无法判断或置信度低于阈值"
+      },
+      "decision": {
+        "execution_status": "blocked",
+        "action": "停止",
+        "reason": "无法判断或置信度低于阈值",
+        "source_image_id": "04"
+      }
+    },
+    {
+      "image_id": "05",
+      "valid": true,
+      "parsed": {
+        "image_id": "05",
+        "front_obstacle": null,
+        "left_open": null,
+        "right_open": null,
+        "confidence": 0.15,
+        "action": "停止",
+        "cannot_judge": true,
+        "reason": "画面严重模糊且被遮挡，无法判断前方及两侧环境。",
+        "program_action": "停止",
+        "execution_allowed": false,
+        "policy_reason": "无法判断或置信度低于阈值"
+      },
+      "decision": {
+        "execution_status": "blocked",
+        "action": "停止",
+        "reason": "无法判断或置信度低于阈值",
+        "source_image_id": "05"
+      }
+    }
+  ]
+}

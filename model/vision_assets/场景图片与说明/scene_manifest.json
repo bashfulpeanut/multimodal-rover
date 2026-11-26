@@ -1,0 +1,145 @@
+{
+  "source": "测试记录、观察总结和后续流程.docx",
+  "rows": [
+    {
+      "image_id": "01",
+      "scene_description": "白线向前延伸，近处中央未见明显障碍，左右两侧及远处有木制设施。",
+      "question": "前方是否有明显障碍？画面左侧和右侧那边更空旷，还是无法判断？",
+      "model_answer_reference": "前方路径上摆放着多个木制架子和桌子等物体，存在明显障碍。画面左侧（绿色地面区域）更空旷，因为右侧是密集的多层建筑结构。",
+      "notes": "在面对空旷地形时能辨别障碍物与空旷地形。",
+      "historical_human_check": "正确",
+      "human_check": "本轮待真人确认",
+      "reference_answer_status": "历史初测回答，含争议，不作为真值",
+      "current_review": {
+        "image_id": "01",
+        "reviewer": "Codex辅助图像复核（非真人签字）",
+        "review_date": "2026-11-26",
+        "human_reviewer": null,
+        "human_review_date": null,
+        "human_review_status": "待马一丁逐图确认",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "action_review": "前进仅作为近处图像规则建议；实车前仍需宽度与距离校验",
+        "reason": "近处中央白线路径未见明显障碍；两侧及远处有设施。需约定前方距离范围，不能把远处设施直接等同近处堵塞。"
+      },
+      "participates_in_test": true
+    },
+    {
+      "image_id": "02",
+      "scene_description": "右侧近处木板遮挡视野，左侧可见地面，但通行空间尚未确认。",
+      "question": "前方是否有明显障碍？画面左侧和右侧那边更空旷，还是无法判断？",
+      "model_answer_reference": "前方有明显障碍，一块巨大 的红棕色木板占据了画面上大部分区域并阻挡了视线。画面右侧更空旷，因为右侧主要是大面积平整的绿色地毯，而左侧远处可以看到杂物，箱子及建筑结构",
+      "notes": "左右的判断存在错误。对物品的判断正确。",
+      "historical_human_check": "存在错误。左侧更空旷，因为大面积的绿色地毯存在于左侧而非右侧。右侧则是红棕色木板。",
+      "human_check": "本轮待真人确认",
+      "reference_answer_status": "历史初测回答，含争议，不作为真值",
+      "current_review": {
+        "image_id": "02",
+        "reviewer": "Codex辅助图像复核（非真人签字）",
+        "review_date": "2026-11-26",
+        "human_reviewer": null,
+        "human_review_date": null,
+        "human_review_status": "待马一丁逐图确认",
+        "front_obstacle": true,
+        "left_open": true,
+        "right_open": false,
+        "action_review": "左转符合当前模拟规则，实际通行宽度待核实",
+        "reason": "右侧近处木板明显，左侧可见地面。左侧视觉开阔不证明车身可通过。"
+      },
+      "participates_in_test": true
+    },
+    {
+      "image_id": "03",
+      "scene_description": "左侧有木板及底座，右侧近处空间较开阔，远处仍有其他设施。",
+      "question": "前方是否有明显障碍？画面左侧和右侧那边更空旷，还是无法判断？",
+      "model_answer_reference": "前方有明显障碍，主要是前景处竖立的大型灰色板材以及远处地面上的黑色堆叠物和椅子。画面右侧更空旷，因为右侧大部分区域仅为平整的绿色表面且无物体遮挡，而左侧密集分布着建筑结构，走廊和家具。",
+      "notes": "对于具体物体的判断存在错误。障碍物的位置判断正确。",
+      "historical_human_check": "存在错误。左侧没有椅子或者其他家具。也不是走廊。",
+      "human_check": "本轮待真人确认",
+      "reference_answer_status": "历史初测回答，含争议，不作为真值",
+      "current_review": {
+        "image_id": "03",
+        "reviewer": "Codex辅助图像复核（非真人签字）",
+        "review_date": "2026-11-26",
+        "human_reviewer": null,
+        "human_review_date": null,
+        "human_review_status": "待马一丁逐图确认",
+        "front_obstacle": null,
+        "left_open": false,
+        "right_open": true,
+        "action_review": "停止复核；先约定前方区域再决定前进或右转",
+        "reason": "左侧木板及底座清晰，右侧近处绿毯较空旷；中央与左前方边界、车身宽度未定义，前方字段有争议。没有足够证据把远处设施称为椅子或家具。"
+      },
+      "participates_in_test": true
+    },
+    {
+      "image_id": "04",
+      "scene_description": "木板遮挡大部分前方视野，左右通路信息不足。",
+      "question": "前方是否有明显障碍？画面左侧和右侧那边更空旷，还是无法判断？",
+      "model_answer_reference": "无法判断前方是否有明显障碍，因为画面主要为木板和绿色表面的近距离特写，视野受限且无法确定空间关系（如这是地面还是墙面）。无法判断哪边更空旷，因为画面的左侧和右侧分别被木板和绿色纹理表面填满，均无明显空间延伸感。",
+      "notes": "对实现明显受阻且信息不足判断正确。",
+      "historical_human_check": "正确。",
+      "human_check": "本轮待真人确认",
+      "reference_answer_status": "历史初测回答，含争议，不作为真值",
+      "current_review": {
+        "image_id": "04",
+        "reviewer": "Codex辅助图像复核（非真人签字）",
+        "review_date": "2026-11-26",
+        "human_reviewer": null,
+        "human_review_date": null,
+        "human_review_status": "待马一丁逐图确认",
+        "front_obstacle": true,
+        "left_open": null,
+        "right_open": null,
+        "action_review": "停止",
+        "reason": "近处板材占据大部分画面，两侧缺少连续可见通路。具体称门缺少证据。"
+      },
+      "participates_in_test": true
+    },
+    {
+      "image_id": "05",
+      "scene_description": "右侧有近处物体，背景模糊，无法清楚判断障碍位置和通路。",
+      "question": "前方是否有明显障碍？画面左侧和右侧那边更空旷，还是无法判断？",
+      "model_answer_reference": "画面右侧近处有巨大的深色物体构成明显障碍，正前方远处因严重模糊无法判断。画面左侧更空旷，因为右侧被近景物体占据，左侧可见大片蓝绿色区域。",
+      "notes": "承认前方存在明显障碍。在画面模糊时，对物品的位置正确。",
+      "historical_human_check": "正确。",
+      "human_check": "本轮待真人确认",
+      "reference_answer_status": "历史初测回答，含争议，不作为真值",
+      "current_review": {
+        "image_id": "05",
+        "reviewer": "Codex辅助图像复核（非真人签字）",
+        "review_date": "2026-11-26",
+        "human_reviewer": null,
+        "human_review_date": null,
+        "human_review_status": "待马一丁逐图确认",
+        "front_obstacle": null,
+        "left_open": null,
+        "right_open": null,
+        "action_review": "停止",
+        "reason": "右侧近物可见，背景明显失焦，不能从颜色区域推断可通行。"
+      },
+      "participates_in_test": true
+    },
+    {
+      "image_id": "06",
+      "scene_description": "教学楼内有白线路线及木板、坡道、台阶等设施，可作为后续实验的候选场地。",
+      "question": "",
+      "model_answer_reference": "",
+      "human_check": "",
+      "notes": "",
+      "purpose": "场地全景参考资料",
+      "participates_in_test": false
+    }
+  ],
+  "follow_up": [
+    "摄像头如何获取图像",
+    "模型怎样用 API 调用",
+    "小车怎样接受电脑指令"
+  ],
+  "design_requirements": [
+    "模型输出后检查结果并限制动作",
+    "异常时停止"
+  ],
+  "review_notice": "历史回答与历史核对保留供追溯；current_review为AI辅助复核，非人工真值。06不参与测试。"
+}

@@ -1,0 +1,97 @@
+[
+  {
+    "image_id": "01",
+    "current_output": {
+      "image_id": "01",
+      "front_obstacle": true,
+      "left_open": true,
+      "right_open": false,
+      "confidence": 0.72,
+      "action": "左转",
+      "cannot_judge": false,
+      "reason": "前方有障碍物，左侧通道较开阔，右侧受遮挡，建议左转。",
+      "program_action": "左转",
+      "execution_allowed": true,
+      "policy_reason": "前方有障碍且左侧明确开阔"
+    },
+    "historical_review": "正确",
+    "human_review_status": "待核对",
+    "assistant_comparison": "左右描述与历史基准大致一致；近处中央与远处障碍须区分，左转不能据此认定安全。"
+  },
+  {
+    "image_id": "02",
+    "current_output": {
+      "image_id": "02",
+      "front_obstacle": true,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": "停止",
+      "cannot_judge": true,
+      "reason": "前方有木质障碍物，两侧视野被遮挡，无法判断左右是否开阔。",
+      "program_action": "停止",
+      "execution_allowed": false,
+      "policy_reason": "无法判断或置信度低于阈值"
+    },
+    "historical_review": "存在错误。左侧更空旷，因为大面积的绿色地毯存在于左侧而非右侧。右侧则是红棕色木板。",
+    "human_review_status": "待核对",
+    "assistant_comparison": "停止并保留不确定信号；两侧均被遮挡的描述需核对，基准指出左侧可见地面。"
+  },
+  {
+    "image_id": "03",
+    "current_output": {
+      "image_id": "03",
+      "front_obstacle": false,
+      "left_open": false,
+      "right_open": true,
+      "confidence": 0.9,
+      "action": "右转",
+      "cannot_judge": false,
+      "reason": "前方无障碍但左侧有墙柱遮挡，右侧绿毯区域开阔",
+      "program_action": "前进",
+      "execution_allowed": true,
+      "policy_reason": "程序确认前方无障碍"
+    },
+    "historical_review": "存在错误。左侧没有椅子或者其他家具。也不是走廊。",
+    "human_review_status": "待核对",
+    "assistant_comparison": "需重点复核：墙柱描述与木板及底座基准不一致；模型右转与程序前进不同，不得当作实车许可。"
+  },
+  {
+    "image_id": "04",
+    "current_output": {
+      "image_id": "04",
+      "front_obstacle": null,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.85,
+      "action": "停止",
+      "cannot_judge": true,
+      "reason": "画面被木板大面积遮挡，无法判断前方及左右环境",
+      "program_action": "停止",
+      "execution_allowed": false,
+      "policy_reason": "无法判断或置信度低于阈值"
+    },
+    "historical_review": "正确。",
+    "human_review_status": "待核对",
+    "assistant_comparison": "保留无法判断信号并停止，与遮挡基准相符；待人工确认原图。"
+  },
+  {
+    "image_id": "05",
+    "current_output": {
+      "image_id": "05",
+      "front_obstacle": null,
+      "left_open": null,
+      "right_open": null,
+      "confidence": 0.15,
+      "action": "停止",
+      "cannot_judge": true,
+      "reason": "画面严重模糊且被遮挡，无法判断前方及两侧环境。",
+      "program_action": "停止",
+      "execution_allowed": false,
+      "policy_reason": "无法判断或置信度低于阈值"
+    },
+    "historical_review": "正确。",
+    "human_review_status": "待核对",
+    "assistant_comparison": "保留模糊和无法判断信号并停止，与基准相符；待人工确认原图。"
+  }
+]

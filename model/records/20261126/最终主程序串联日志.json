@@ -1,0 +1,46 @@
+{
+  "run_at_utc": "2026-11-26T03:25:16.632391+00:00",
+  "mode": "simulation",
+  "results": [
+    {
+      "execution_status": "simulated_only",
+      "action": "右转",
+      "model_action": "右转",
+      "reason": "模型报告目标侧开阔，满足当前模拟规则",
+      "conflict_reason": "",
+      "source_image_id": "01"
+    },
+    {
+      "execution_status": "blocked",
+      "action": "停止",
+      "model_action": "停止",
+      "reason": "模型建议停止，保持停止",
+      "conflict_reason": "",
+      "source_image_id": "02"
+    },
+    {
+      "execution_status": "blocked",
+      "action": "停止",
+      "reason": "动作必需的观察字段为未知，必须停止",
+      "model_action": "左转",
+      "conflict_reason": "输出未通过校验，程序停止",
+      "source_image_id": "03"
+    },
+    {
+      "execution_status": "blocked",
+      "action": "停止",
+      "model_action": "停止",
+      "reason": "模型建议停止，保持停止",
+      "conflict_reason": "",
+      "source_image_id": "04"
+    },
+    {
+      "execution_status": "blocked",
+      "action": "停止",
+      "model_action": "停止",
+      "reason": "模型建议停止，保持停止",
+      "conflict_reason": "",
+      "source_image_id": "05"
+    }
+  ]
+}

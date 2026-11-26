@@ -1,0 +1,46 @@
+{
+  "run_at_utc": "2026-11-26T03:23:18.477650+00:00",
+  "mode": "simulation",
+  "results": [
+    {
+      "execution_status": "simulated_only",
+      "action": "右转",
+      "model_action": "右转",
+      "reason": "模型报告目标侧开阔，满足当前模拟规则",
+      "conflict_reason": "",
+      "source_image_id": "01"
+    },
+    {
+      "execution_status": "simulated_only",
+      "action": "左转",
+      "model_action": "左转",
+      "reason": "模型报告目标侧开阔，满足当前模拟规则",
+      "conflict_reason": "",
+      "source_image_id": "02"
+    },
+    {
+      "execution_status": "simulated_only",
+      "action": "右转",
+      "model_action": "右转",
+      "reason": "模型报告目标侧开阔，满足当前模拟规则",
+      "conflict_reason": "",
+      "source_image_id": "03"
+    },
+    {
+      "execution_status": "blocked",
+      "action": "停止",
+      "model_action": "停止",
+      "reason": "模型建议停止，保持停止",
+      "conflict_reason": "",
+      "source_image_id": "04"
+    },
+    {
+      "execution_status": "blocked",
+      "action": "停止",
+      "model_action": "停止",
+      "reason": "模型建议停止，保持停止",
+      "conflict_reason": "",
+      "source_image_id": "05"
+    }
+  ]
+}

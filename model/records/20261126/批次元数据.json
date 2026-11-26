@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-26",
+  "mode": "真实静态图片API调用 + 软件模拟执行",
+  "code_sha256": {
+    "simulate_pipeline.py": "5687752ec34333c5c961c6c5b63bb7139d638655471cb1c402d6a23cf6197ce8",
+    "test_vision_action_checker.py": "41d2d33e7f1c2b6d47fc47ebdd8dc4ef44977a1e8909f8bfdb8b7bed58320adc",
+    "vision_action_checker.py": "2b707c13ef51be1972dd9590033c1b3f4b224ff5b2ec44b310c1dc1ff6c1a7de",
+    "新增策略测试.py": "e999ac0697385f4068554b7b208a2f2a99738163856dc2ab617f2ff7e0920c6b",
+    "验收测试.py": "20a263ac911b8d1690817b668675e0217b24cd7c2756974fff33803c9f970a42"
+  },
+  "model_config": {
+    "model": "deepseek-flash",
+    "endpoint": "https://api.deepseek.com/chat/completions",
+    "confidence_threshold": 0.6,
+    "model_name": "DeepSeek-V4.1-Flash",
+    "model_version": "未知"
+  },
+  "test_images": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+  ],
+  "excluded": [
+    "06"
+  ],
+  "unit_tests": "15/15",
+  "exception_tests": "13/13",
+  "policy_and_gate_tests": "7/7",
+  "latest_valid_count": 4,
+  "notes": [
+    "final_live使用当前vision_action_checker.py；live为本轮首次复跑，当时尚未增加validate_result中必需观察null的拒绝检查，原始记录保留。",
+    "最终主程序串联日志由当前simulate_pipeline.py读取final_live产生；未接入傅鏻颉主程序或小车。",
+    "20261122为历史交付记录，旧代码版本无法全部确定，保留历史文件中的声明，不用本轮哈希冒充。",
+    "最新manifest补充了辅助复核，真实调用日志中manifest元数据为修改前版本；不会把参考答案发送给模型。"
+  ]
+}
