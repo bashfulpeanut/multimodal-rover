@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local output from the week 2 replay and acceptance scripts
+/core/week2/logs/

@@ -27,5 +27,8 @@
 - 发送了停车指令不等于已确认停车，需观察实际结果。
 - 车端超时停车能力需单独核实，未经测试不得标为已支持。
 
-## 当前状态
-待负责人补充。
+## 第二周归档与后续工作
+
+- [接口与固件核查、四动作程序与运行说明](../docs/week2/control/) 已归档，程序代码见 Word 附录。
+- [断连与退出核查、限时执行与架空测试记录](../experiments/results/week2/control/) 已归档，验证范围以记录为准。
+- 正式交接文件为 `wave_rover_client.py`、`wave_rover_control.py`、`run_actions.py` 和 `run_safety_test.py`。交接时补充依赖、运行命令及软件停车反馈判据。
