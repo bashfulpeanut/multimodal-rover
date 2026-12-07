@@ -31,4 +31,15 @@
 
 - [接口与固件核查、四动作程序与运行说明](../docs/week2/control/) 已归档，程序代码见 Word 附录。
 - [断连与退出核查、限时执行与架空测试记录](../experiments/results/week2/control/) 已归档，验证范围以记录为准。
-- 正式交接文件为 `wave_rover_client.py`、`wave_rover_control.py`、`run_actions.py` 和 `run_safety_test.py`。交接时补充依赖、运行命令及软件停车反馈判据。
+- [通信客户端](wave_rover_client.py)、[动作控制层](wave_rover_control.py)、[动作演示脚本](run_actions.py) 和[限时与停车测试](run_safety_test.py) 直接提取自第二周 Word 附录 A.1–A.4，保留原署名与逻辑。
+
+## 第二周模拟回归
+
+从仓库根目录运行：
+
+```sh
+cd control
+python run_safety_test.py --backend sim
+```
+
+本命令使用 Python 标准库。提取版通过 Python 语法检查，模拟可测用例 5/5 通过。断网或进程退出后的车端停车仍未验证。
