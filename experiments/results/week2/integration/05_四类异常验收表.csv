@@ -1,0 +1,6 @@
+﻿用例,结论,期望,实际动作,执行,异常码,调用次数,人工
+T00 正常流程（对照组）,通过,左转 / 执行,左转,simulated_only,无,,
+T01 模型超时,通过,重试1次后转人工 / 停止,停止,blocked,timeout,2,True
+T02 图像过期,通过,停止 / stale_image,停止,blocked,stale_image,,
+T03 无效动作,通过,停止 / invalid_action,停止,blocked,invalid_action,,
+T04 距离无效,通过,停止 / invalid_distance,停止,blocked,invalid_distance,,
