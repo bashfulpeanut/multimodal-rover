@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-def capture_image(camera_index):
+def capture_image(camera_index, output_dir=None):
     try:
         import cv2
     except ImportError as exc:
@@ -40,11 +40,10 @@ def capture_image(camera_index):
 
     image_id = captured_at.strftime("CAM_%Y%m%d_%H%M%S_%f")
 
-    # 照片保存位置
-    folder = Path(r"D:\rover_project\camera_test")
-    path = folder / f"{image_id}.jpg"
-
     try:
+        folder = Path.home() / "rover_captures" if output_dir is None else Path(output_dir).expanduser()
+        folder = folder.resolve()
+        path = folder / f"{image_id}.jpg"
         # 自动创建保存目录，包括尚不存在的上级目录
         folder.mkdir(parents=True, exist_ok=True)
 
@@ -75,6 +74,11 @@ def main():
         default=0,
         help="摄像头编号，默认为 0",
     )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        help="照片保存目录，默认为当前用户目录下的 rover_captures",
+    )
     args = parser.parse_args()
 
     # 倒计时输出到 stderr，最终 JSON 输出到 stdout
@@ -87,7 +91,7 @@ def main():
         time.sleep(1)
 
     try:
-        result = capture_image(args.camera_index)
+        result = capture_image(args.camera_index, output_dir=args.output_dir)
     except RuntimeError as exc:
         result = {
             "ok": False,
