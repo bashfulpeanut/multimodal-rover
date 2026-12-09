@@ -40,36 +40,17 @@ python capture.py
 python capture.py --camera-index 1
 ```
 
-本机程序目前位于 `D:\rover_project\capture.py`，也可使用完整路径运行：
-
-```powershell
-python "D:\rover_project\capture.py"
-```
-
-程序倒计时 3 秒后打开摄像头，读取一张画面并保存。
-每次运行拍摄一张，拍摄完成后退出。
-本程序仅采集图像，不控制小车运动。
+程序倒计时 3 秒后打开摄像头，拍摄一张照片后退出。本程序仅采集图像。
 
 ## 照片保存
-当前保存目录固定为：
 
-```text
-D:\rover_project\camera_test
+默认保存到当前用户目录下的 `rover_captures`。用 `--output-dir` 可以指定其他目录。下面的命令从仓库根目录运行。
+
+```powershell
+python camera/capture.py --camera-index 0 --output-dir "experiments/results/week3/captures"
 ```
 
-目录不存在时自动创建。照片按时间命名，例如：
-
-```text
-CAM_20261119_093000_123456.jpg
-```
-
-新照片不会覆盖之前的照片。
-
-其他成员运行前，可根据自己的电脑修改代码中的保存路径：
-
-```python
-folder = Path(r"D:\rover_project\camera_test")
-```
+相对路径以运行命令时所在的目录为基准。程序会创建缺失的目录，按采集时间命名照片，并在 JSON 的 `image_path` 中返回绝对路径。若目录不可写，返回 `ok: false` 和错误原因。
 
 ## 输出结果
 程序将最终 JSON 输出到终端，包含以下字段：
@@ -103,9 +84,10 @@ folder = Path(r"D:\rover_project\camera_test")
 - 补充摄像头型号、连接方式和实际软件版本。
 - 检查照片清晰度、视角和多次采集的稳定性。
 - 测试失败情况，核对错误返回。
-- 与主程序负责人统一采集接口和保存路径配置。
+- 与主程序负责人确认联调使用的采集目录及调用参数。
 
 ## 资料存放
 本目录只保留少量示例照片。
-完整照片目前保存在测试电脑的 `D:\rover_project\camera_test`。
+之前拍摄的原始照片保存在测试电脑的 `D:\rover_project\camera_test`。
 后续多次测试和正式实验记录统一整理到 `experiments/results/`。
+
