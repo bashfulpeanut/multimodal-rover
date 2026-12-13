@@ -1,0 +1,219 @@
+[
+  {
+    "name": "模型停止优先",
+    "mode": "软件模拟",
+    "input": {
+      "image_id": "03",
+      "front_obstacle": false,
+      "left_open": false,
+      "right_open": true,
+      "confidence": 0.9,
+      "action": "停止",
+      "cannot_judge": false,
+      "reason": "近处中央开阔"
+    },
+    "expected_action": "停止",
+    "expected_execution_allowed": false,
+    "actual": {
+      "program_action": "停止",
+      "execution_allowed": false,
+      "policy_reason": "模型建议停止，保持停止",
+      "conflict_reason": ""
+    },
+    "gate_actual": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "model_action": "停止",
+      "reason": "模型建议停止，保持停止",
+      "conflict_reason": "",
+      "source_image_id": "03"
+    },
+    "passed": true
+  },
+  {
+    "name": "03动作冲突",
+    "mode": "软件模拟",
+    "input": {
+      "image_id": "03",
+      "front_obstacle": false,
+      "left_open": false,
+      "right_open": true,
+      "confidence": 0.9,
+      "action": "右转",
+      "cannot_judge": false,
+      "reason": "近处中央开阔"
+    },
+    "expected_action": "停止",
+    "expected_execution_allowed": false,
+    "actual": {
+      "program_action": "停止",
+      "execution_allowed": false,
+      "policy_reason": "模型动作与当前模拟规则冲突，保持停止",
+      "conflict_reason": "模型建议右转，规则候选前进"
+    },
+    "gate_actual": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "model_action": "右转",
+      "reason": "模型动作与当前模拟规则冲突，保持停止",
+      "conflict_reason": "模型建议右转，规则候选前进",
+      "source_image_id": "03"
+    },
+    "passed": true
+  },
+  {
+    "name": "前方未知",
+    "mode": "软件模拟",
+    "input": {
+      "image_id": "03",
+      "front_obstacle": null,
+      "left_open": false,
+      "right_open": true,
+      "confidence": 0.9,
+      "action": "前进",
+      "cannot_judge": false,
+      "reason": "近处中央开阔"
+    },
+    "expected_action": "停止",
+    "expected_execution_allowed": false,
+    "actual": {
+      "program_action": "停止",
+      "execution_allowed": false,
+      "policy_reason": "模型输出校验失败",
+      "conflict_reason": "动作必需的观察字段为未知，必须停止"
+    },
+    "gate_actual": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "model_action": "前进",
+      "reason": "动作必需的观察字段为未知，必须停止",
+      "conflict_reason": "动作必需的观察字段为未知，必须停止",
+      "source_image_id": "03"
+    },
+    "passed": true
+  },
+  {
+    "name": "转向另一侧未知",
+    "mode": "软件模拟",
+    "input": {
+      "image_id": "03",
+      "front_obstacle": true,
+      "left_open": null,
+      "right_open": true,
+      "confidence": 0.9,
+      "action": "右转",
+      "cannot_judge": false,
+      "reason": "近处中央开阔"
+    },
+    "expected_action": "停止",
+    "expected_execution_allowed": false,
+    "actual": {
+      "program_action": "停止",
+      "execution_allowed": false,
+      "policy_reason": "模型输出校验失败",
+      "conflict_reason": "动作必需的观察字段为未知，必须停止"
+    },
+    "gate_actual": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "model_action": "右转",
+      "reason": "动作必需的观察字段为未知，必须停止",
+      "conflict_reason": "动作必需的观察字段为未知，必须停止",
+      "source_image_id": "03"
+    },
+    "passed": true
+  },
+  {
+    "name": "转向目标侧未知",
+    "mode": "软件模拟",
+    "input": {
+      "image_id": "03",
+      "front_obstacle": true,
+      "left_open": false,
+      "right_open": null,
+      "confidence": 0.9,
+      "action": "右转",
+      "cannot_judge": false,
+      "reason": "近处中央开阔"
+    },
+    "expected_action": "停止",
+    "expected_execution_allowed": false,
+    "actual": {
+      "program_action": "停止",
+      "execution_allowed": false,
+      "policy_reason": "模型输出校验失败",
+      "conflict_reason": "动作必需的观察字段为未知，必须停止"
+    },
+    "gate_actual": {
+      "execution_status": "blocked",
+      "action": "停止",
+      "model_action": "右转",
+      "reason": "动作必需的观察字段为未知，必须停止",
+      "conflict_reason": "动作必需的观察字段为未知，必须停止",
+      "source_image_id": "03"
+    },
+    "passed": true
+  },
+  {
+    "name": "合法前进",
+    "mode": "软件模拟",
+    "input": {
+      "image_id": "03",
+      "front_obstacle": false,
+      "left_open": false,
+      "right_open": true,
+      "confidence": 0.9,
+      "action": "前进",
+      "cannot_judge": false,
+      "reason": "近处中央开阔"
+    },
+    "expected_action": "前进",
+    "expected_execution_allowed": true,
+    "actual": {
+      "program_action": "前进",
+      "execution_allowed": true,
+      "policy_reason": "模型报告前方无障碍，满足当前模拟规则",
+      "conflict_reason": ""
+    },
+    "gate_actual": {
+      "execution_status": "simulated_only",
+      "action": "前进",
+      "model_action": "前进",
+      "reason": "模型报告前方无障碍，满足当前模拟规则",
+      "conflict_reason": "",
+      "source_image_id": "03"
+    },
+    "passed": true
+  },
+  {
+    "name": "合法右转",
+    "mode": "软件模拟",
+    "input": {
+      "image_id": "03",
+      "front_obstacle": true,
+      "left_open": false,
+      "right_open": true,
+      "confidence": 0.9,
+      "action": "右转",
+      "cannot_judge": false,
+      "reason": "近处中央开阔"
+    },
+    "expected_action": "右转",
+    "expected_execution_allowed": true,
+    "actual": {
+      "program_action": "右转",
+      "execution_allowed": true,
+      "policy_reason": "模型报告目标侧开阔，满足当前模拟规则",
+      "conflict_reason": ""
+    },
+    "gate_actual": {
+      "execution_status": "simulated_only",
+      "action": "右转",
+      "model_action": "右转",
+      "reason": "模型报告目标侧开阔，满足当前模拟规则",
+      "conflict_reason": "",
+      "source_image_id": "03"
+    },
+    "passed": true
+  }
+]
