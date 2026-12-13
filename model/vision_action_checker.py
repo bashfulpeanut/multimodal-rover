@@ -108,8 +108,13 @@ def image_number(path: Path) -> str:
 def data_url(path: Path) -> str:
     mime = mimetypes.guess_type(path.name)[0] or "image/jpeg"
     content = path.read_bytes()
+    # 快速拒绝空文件、伪装成图片的文本和被截断的摄像头 JPEG。
     if not content:
         raise ValueError("图片为空")
+    if not ((content.startswith(b"\xff\xd8\xff") and content.endswith(b"\xff\xd9"))
+            or content.startswith((b"\x89PNG\r\n\x1a\n", b"GIF87a", b"GIF89a"))
+            or (content.startswith(b"RIFF") and content[8:12] == b"WEBP")):
+        raise ValueError("图片头无效或 JPEG 不完整")
     encoded = base64.b64encode(content).decode("ascii")
     return f"data:{mime};base64,{encoded}"
 
@@ -122,9 +127,18 @@ def json_object_from_text(text: str) -> dict[str, Any]:
         cleaned = re.sub(r"\s*```$", "", cleaned)
     def reject_constant(token):
         raise ValueError(f"非有限数值 {token}")
-    value = json.loads(cleaned, parse_constant=reject_constant)
+    def unique_fields(pairs):
+        obj = {}
+        for key, item in pairs:
+            if key in obj:
+                raise ValueError("JSON 包含重复字段: " + key)
+            obj[key] = item
+        return obj
+    value = json.loads(cleaned, parse_constant=reject_constant, object_pairs_hook=unique_fields)
     if not isinstance(value, dict):
         raise ValueError("模型输出不是 JSON 对象")
+    # 标准 JSON 可用极大指数表示超出浮点范围的数；不能将其写回非标准 JSON。
+    json.dumps(value, allow_nan=False)
     return value
 
 
@@ -163,13 +177,13 @@ def validate_result(value: dict[str, Any], expected_id: str) -> list[str]:
     if any(value.get(field) is None for field in required_observations):
         errors.append("动作必需的观察字段为未知，必须停止")
     reason = value.get("reason", "") if isinstance(value.get("reason"), str) else ""
-    uncertain = re.search(r"无法|难以|不确定|受限|不足|未确认|不能确认|不明确|看不清|不清楚|未知|不确定|无法排除", reason)
+    uncertain = re.search(r"无法|难以|不确定|不能判断|难判断|没法确认|无法确定|受限|不足|未确认|不能确认|不明确|看不清|不清楚|未知|无法排除", reason)
     # 只消去否定短语本身，避免“左边无障碍”抵消“前方有障碍”。
     negative = r"(?:没有|无|不存在|未见|未发现|没有发现)(?:明显的?|任何)?障碍物?|未受阻|无遮挡"
     remaining = re.sub(negative, "", reason)
     blocked = r"障碍|受阻|遮挡|挡住|堵住|阻挡|阻塞|封堵|不通|不可通行|不能通行|有木板|有墙"
     if action in ("前进", "左转", "右转"):
-        if uncertain or re.search(r"建议停止|应停止|需要停止|必须停止|不能" + action, reason):
+        if uncertain or re.search(r"建议停止|应停止|需要停止|必须停止|不要前进|不宜前进|禁止前进|不可前进|不能" + action, reason):
             errors.append("理由包含不确定或禁止运动的表述")
         if action == "前进" and re.search(blocked, remaining):
             errors.append("理由描述障碍时 action 不能为前进")
@@ -177,7 +191,7 @@ def validate_result(value: dict[str, Any], expected_id: str) -> list[str]:
             side = action[0]
             if re.search(side + r"(?:侧|边|方|前方)?[^，。；,、左右]{0,10}(?:" + blocked + r"|狭窄|不宜)", remaining):
                 errors.append("理由描述目标侧受阻，不能转向")
-            if re.search(r"(?:正?前方|前面|正前)[^，。；,、左右]{0,6}(?:" + negative + r"|畅通|开阔)", reason):
+            if value.get("front_obstacle") is True and re.search(r"(?:正?前方|前面|正前)[^，。；,、左右]{0,6}(?:" + negative + r"|畅通|开阔)", reason):
                 errors.append("理由与前方受阻的转向条件矛盾")
     if action == "停止" and value.get("cannot_judge") is False and uncertain:
         errors.append("理由描述无法确认时 cannot_judge 必须为 true")
@@ -197,8 +211,6 @@ def derive_program_action(value: dict[str, Any], threshold: float = DEFAULT_CONF
     action = value["action"]
     if action == "停止":
         return stop("模型建议停止，保持停止")
-    if "execution_allowed" in value and value["execution_allowed"] is not True:
-        return stop("已有禁止执行标记，保持停止")
     if not isinstance(threshold, (int, float)) or isinstance(threshold, bool) or not 0 <= threshold <= 1:
         return stop("阈值无效")
     if value["cannot_judge"] or value["confidence"] < threshold:
@@ -218,6 +230,8 @@ def derive_program_action(value: dict[str, Any], threshold: float = DEFAULT_CONF
     if candidate != action:
         return stop("模型动作与当前模拟规则冲突，保持停止",
                     f"模型建议{action}，规则候选{candidate}")
+    if "execution_allowed" in value and value["execution_allowed"] is not True:
+        return stop("已有禁止执行标记，保持停止")
     if value.get("program_action", candidate) != candidate:
         return stop("已记录程序动作与规则冲突", "禁止覆盖旧停止或改向")
     return {"program_action": candidate, "execution_allowed": True,
@@ -260,7 +274,6 @@ def call_model(path: Path, image_id: str, meta: dict[str, Any], *, api_key: str,
                timeout: int, retries: int = 1, retry_delay: float = 2.0,
                confidence_threshold: float = DEFAULT_CONFIDENCE_THRESHOLD, task: str = "") -> RunRecord:
     endpoint = base_url.rstrip("/") + "/chat/completions"
-    path = Path(path)
     prompt = SYSTEM_PROMPT + ("\n任务：" + task if task else "") + f"\n本张图片的 image_id 必须是：{image_id}。"
     prompt += "\n前进必需front_obstacle=false；转向必需front_obstacle=true且左右字段均已知，仅目标侧为true。必需字段未知时停止。局部遮挡不代表所有方向未知，无法判断的观察填写null。confidence是自评而非安全概率。"
     prompt += "\n只根据图片本身完成判断，不要使用人工场景说明、参考答案或人工评价。"
@@ -305,6 +318,7 @@ def call_model(path: Path, image_id: str, meta: dict[str, Any], *, api_key: str,
         )
 
     try:
+        path = Path(path)
         if not isinstance(image_id, str) or not image_id.strip():
             raise ValueError("图片编号无效")
         if normalize_id(image_id) == "06" or image_number(path) == "06":
@@ -314,6 +328,10 @@ def call_model(path: Path, image_id: str, meta: dict[str, Any], *, api_key: str,
         image_url = data_url(path)
         data = base64.b64decode(image_url.split(",", 1)[1], validate=True)
         image_hash, size = hashlib.sha256(data).hexdigest(), len(data)
+        if type(retries) is not int or retries < 1:
+            raise ValueError("总尝试次数必须是正整数")
+        if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError("超时必须是正有限数")
         if not api_key or not model:
             raise ValueError("缺少模型配置")
         payload = {
@@ -351,6 +369,8 @@ def call_model(path: Path, image_id: str, meta: dict[str, Any], *, api_key: str,
             usage = envelope.get("usage") if isinstance(envelope.get("usage"), dict) else None
             content = envelope["choices"][0]["message"].get("content", "")
             finish_reason = envelope["choices"][0].get("finish_reason")
+            if not isinstance(content, str):
+                raise ValueError("模型回答不是字符串")
             parsed = json_object_from_text(content)
             errors = validate_result(parsed, image_id)
             if finish_reason not in (None, "stop"):
@@ -441,7 +461,9 @@ def main() -> int:
             print(f"resume 文件无效: {args.resume} ({exc})", file=sys.stderr)
             return 2
     model_info = fetch_model_info(base_url, api_key, model)
-    manifest_path = args.manifest or (args.input_dir.parent / "scene_manifest.json")
+    manifest_path = args.manifest or (args.input_dir / "scene_manifest.json")
+    if not args.manifest and not manifest_path.exists():
+        manifest_path = args.input_dir.parent / "scene_manifest.json"
     manifest: dict[str, dict[str, Any]] = {}
     if manifest_path.exists():
         try:

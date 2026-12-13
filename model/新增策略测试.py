@@ -9,7 +9,9 @@ for name,inp,expected in cases:
  actual=derive_program_action(inp)
  decision=gate(dict(image_id=inp["image_id"],valid=True,parsed=dict(inp,program_action="前进" if expected=="停止" else expected,execution_allowed=True)))
  rows.append(dict(name=name,mode="软件模拟",input=inp,expected_action=expected,expected_execution_allowed=expected!="停止",actual=actual,gate_actual=decision,passed=actual["program_action"]==expected and actual["execution_allowed"]==(expected!="停止") and decision["action"]==expected))
-out=Path("records/20261126");out.mkdir(parents=True,exist_ok=True)
+from datetime import datetime
+out=Path("local_runs") / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+out.mkdir(parents=True)
 (out/"新增策略测试结果.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
 assert all(x["passed"] for x in rows)
 print(f"{len(rows)}/{len(rows)}")

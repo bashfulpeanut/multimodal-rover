@@ -1,0 +1,11 @@
+{
+  "backend": "sim",
+  "model": "deepseek-flash",
+  "api_key_env": "VISION_API_KEY",
+  "max_attempts": 2,
+  "timeout_s": 10,
+  "max_age_s": 8,
+  "duration_s": 0.5,
+  "confidence_threshold": 0.60,
+  "camera_index": 0
+}
