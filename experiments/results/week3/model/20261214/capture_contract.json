@@ -1,0 +1,173 @@
+{
+  "mode": "固定样图模拟采集、模拟网络、模拟控制。未启动摄像头，不计入现场轮次。",
+  "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+  "passed": 15,
+  "total": 15,
+  "cases": [
+    {
+      "case": "连续三轮固定帧",
+      "expected": "停止并核对每轮输入",
+      "script_calls": 3,
+      "model_requests": 3,
+      "motion_calls": 0,
+      "paused": false,
+      "stop_ok": true,
+      "result": "编号、原时间、路径、字节及索引匹配",
+      "passed": true
+    },
+    {
+      "case": "无效摄像头编号",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 摄像头 99 打不开。",
+      "passed": true
+    },
+    {
+      "case": "保存目录为文件",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 图片保存失败：[WinError 183] 当文件已存在时，无法创建该文件。: '<test-dir>\\\\保存目录为文件'",
+      "passed": true
+    },
+    {
+      "case": "采集超时",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 采集超时（15 秒）",
+      "passed": true
+    },
+    {
+      "case": "脚本调用失败",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 采集脚本调用失败（FileNotFoundError）",
+      "passed": true
+    },
+    {
+      "case": "坏 JSON",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 采集脚本未返回有效 JSON（退出码 0） 倒计时",
+      "passed": true
+    },
+    {
+      "case": "非零退出码但返回成功",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 采集失败（退出码 3）",
+      "passed": true
+    },
+    {
+      "case": "退出码为零但采集失败",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 测试采集失败",
+      "passed": true
+    },
+    {
+      "case": "非对象",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 采集结果应为 JSON 对象",
+      "passed": true
+    },
+    {
+      "case": "缺时间",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 采集结果缺少有效的 captured_at",
+      "passed": true
+    },
+    {
+      "case": "缺编号",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 采集结果缺少有效的 image_id",
+      "passed": true
+    },
+    {
+      "case": "缺路径",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 采集结果缺少有效的 image_path",
+      "passed": true
+    },
+    {
+      "case": "编号错配",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 图片不属于本批次或编号与 JPG 文件名不符",
+      "passed": true
+    },
+    {
+      "case": "路径不存在",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 采集结果对应的 JPG 文件不存在",
+      "passed": true
+    },
+    {
+      "case": "批次外旧图",
+      "expected": "采集拦截并暂停",
+      "script_calls": 1,
+      "model_requests": 0,
+      "motion_calls": 0,
+      "paused": true,
+      "stop_ok": true,
+      "result": "RuntimeError: 图片不属于本批次或编号与 JPG 文件名不符",
+      "passed": true
+    }
+  ]
+}

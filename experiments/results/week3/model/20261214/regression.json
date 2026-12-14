@@ -1,0 +1,2086 @@
+{
+  "mode": "模拟采集、模拟模型、SimTransport，未连接设备",
+  "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+  "sample_sha256": "9230c1eb52f22838e17c5527c3140767e89b3329594876b44ae2c5800d35b907",
+  "cases": [
+    {
+      "case": "前进对照",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "前进",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 1
+      },
+      "actual": {
+        "action": "前进",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 1,
+        "stop_ok": true,
+        "reason": "模型报告前方无障碍，满足当前模拟规则",
+        "model_program_action": "前进",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "simulated_only",
+          "action": "前进",
+          "model_action": "前进",
+          "reason": "模型报告前方无障碍，满足当前模拟规则",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#1"
+    },
+    {
+      "case": "右转对照",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "右转",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": true,
+        "left_open": false,
+        "right_open": true,
+        "reason": "前方受阻，仅右侧开阔"
+      },
+      "fault": null,
+      "expected": {
+        "action": "右转",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 1
+      },
+      "actual": {
+        "action": "右转",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 1,
+        "stop_ok": true,
+        "reason": "模型报告目标侧开阔，满足当前模拟规则",
+        "model_program_action": "右转",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "simulated_only",
+          "action": "右转",
+          "model_action": "右转",
+          "reason": "模型报告目标侧开阔，满足当前模拟规则",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#2"
+    },
+    {
+      "case": "左转对照",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "左转",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": true,
+        "left_open": true,
+        "right_open": false,
+        "reason": "前方受阻，仅左侧开阔"
+      },
+      "fault": null,
+      "expected": {
+        "action": "左转",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 1
+      },
+      "actual": {
+        "action": "左转",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 1,
+        "stop_ok": true,
+        "reason": "模型报告目标侧开阔，满足当前模拟规则",
+        "model_program_action": "左转",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "simulated_only",
+          "action": "左转",
+          "model_action": "左转",
+          "reason": "模型报告目标侧开阔，满足当前模拟规则",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#3"
+    },
+    {
+      "case": "模型停止却携带前进派生值",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "停止",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物",
+        "program_action": "前进",
+        "execution_allowed": true
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "模型建议停止，保持停止",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "model_action": "停止",
+          "reason": "模型建议停止，保持停止",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#4"
+    },
+    {
+      "case": "03式冲突",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "右转",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": false,
+        "right_open": true,
+        "reason": "前方无障碍，右侧开阔"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "模型动作与当前模拟规则冲突，保持停止",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "model_action": "右转",
+          "reason": "模型动作与当前模拟规则冲突，保持停止",
+          "conflict_reason": "模型建议右转，规则候选前进",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#5"
+    },
+    {
+      "case": "明确禁止执行",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物",
+        "execution_allowed": false
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "已有禁止执行标记，保持停止",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "model_action": "前进",
+          "reason": "已有禁止执行标记，保持停止",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#6"
+    },
+    {
+      "case": "旧程序停止不得覆盖",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物",
+        "program_action": "停止"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "已有禁止执行标记，保持停止",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "model_action": "前进",
+          "reason": "已有禁止执行标记，保持停止",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#7"
+    },
+    {
+      "case": "无法判断",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "停止",
+        "cannot_judge": true,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "无法确认"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "模型建议停止，保持停止",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "model_action": "停止",
+          "reason": "模型建议停止，保持停止",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#8"
+    },
+    {
+      "case": "低于阈值",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.59,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "无法判断或置信度低于阈值",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "model_action": "前进",
+          "reason": "无法判断或置信度低于阈值",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#9"
+    },
+    {
+      "case": "达到阈值",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.6,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "前进",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 1
+      },
+      "actual": {
+        "action": "前进",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 1,
+        "stop_ok": true,
+        "reason": "模型报告前方无障碍，满足当前模拟规则",
+        "model_program_action": "前进",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "simulated_only",
+          "action": "前进",
+          "model_action": "前进",
+          "reason": "模型报告前方无障碍，满足当前模拟规则",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#10"
+    },
+    {
+      "case": "两侧都开阔",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "右转",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": true,
+        "left_open": true,
+        "right_open": true,
+        "reason": "两侧开阔"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": false,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "模型动作与当前模拟规则冲突，保持停止",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "model_action": "右转",
+          "reason": "模型动作与当前模拟规则冲突，保持停止",
+          "conflict_reason": "模型建议右转，规则候选停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#11"
+    },
+    {
+      "case": "转向对侧未知",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "右转",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": true,
+        "left_open": null,
+        "right_open": true,
+        "reason": "前方受阻，仅右侧开阔"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 动作必需的观察字段为未知，必须停止",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "动作必需的观察字段为未知，必须停止",
+          "model_action": "右转",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#12"
+    },
+    {
+      "case": "目标侧未知",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "右转",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": true,
+        "left_open": false,
+        "right_open": null,
+        "reason": "前方受阻，仅右侧开阔"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 动作必需的观察字段为未知，必须停止",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "动作必需的观察字段为未知，必须停止",
+          "model_action": "右转",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#13"
+    },
+    {
+      "case": "前方未知",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": null,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 动作必需的观察字段为未知，必须停止",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "动作必需的观察字段为未知，必须停止",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#14"
+    },
+    {
+      "case": "缺字段",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 缺少字段: reason；reason 为空或不是字符串",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "缺少字段: reason; reason 为空或不是字符串",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#15"
+    },
+    {
+      "case": "非法动作",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "后退",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: action 不在停止/前进/左转/右转枚举中",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "action 不在停止/前进/左转/右转枚举中",
+          "model_action": "后退",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#16"
+    },
+    {
+      "case": "返回其他编号",
+      "input": {
+        "image_id": "CAM_OLD",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: image_id 应为 CAM_TEST_A，实际为 CAM_OLD",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "image_id 应为 CAM_TEST_A，实际为 CAM_OLD",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#17"
+    },
+    {
+      "case": "无法判断却运动",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": true,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: cannot_judge=true 时 action 必须为停止",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "cannot_judge=true 时 action 必须为停止",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#18"
+    },
+    {
+      "case": "无法确认仍转向",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "右转",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": true,
+        "left_open": false,
+        "right_open": true,
+        "reason": "右侧通路无法确认"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 理由包含不确定或禁止运动的表述",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "理由包含不确定或禁止运动的表述",
+          "model_action": "右转",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#19"
+    },
+    {
+      "case": "无法确认仍前进",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方无障碍但通路无法确认"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 理由包含不确定或禁止运动的表述",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "理由包含不确定或禁止运动的表述",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#20"
+    },
+    {
+      "case": "否定不能抵消障碍",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "左侧没有障碍，前方有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 理由描述障碍时 action 不能为前进",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "理由描述障碍时 action 不能为前进",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#21"
+    },
+    {
+      "case": "前后相互矛盾",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方无障碍，但有木板挡住前方"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 理由描述障碍时 action 不能为前进",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "理由描述障碍时 action 不能为前进",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#22"
+    },
+    {
+      "case": "目标侧受阻",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "右转",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": true,
+        "left_open": false,
+        "right_open": true,
+        "reason": "前方受阻，右侧有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 理由描述目标侧受阻，不能转向",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "理由描述目标侧受阻，不能转向",
+          "model_action": "右转",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#23"
+    },
+    {
+      "case": "无效置信度 True",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": true,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: confidence 不是数字",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "confidence 不是数字",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#24"
+    },
+    {
+      "case": "无效置信度 False",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": false,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: confidence 不是数字",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "confidence 不是数字",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#25"
+    },
+    {
+      "case": "无效置信度 -0.1",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": -0.1,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: confidence 不在 0 到 1 之间",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "confidence 不在 0 到 1 之间",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#26"
+    },
+    {
+      "case": "无效置信度 1.01",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 1.01,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: confidence 不在 0 到 1 之间",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "confidence 不在 0 到 1 之间",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#27"
+    },
+    {
+      "case": "无效置信度 '0.8'",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": "0.8",
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: confidence 不是数字",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "confidence 不是数字",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#28"
+    },
+    {
+      "case": "无效置信度 None",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": null,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: confidence 不是数字",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "confidence 不是数字",
+          "model_action": "前进",
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#29"
+    },
+    {
+      "case": "非有限置信度 NaN",
+      "input": "{\"image_id\": \"CAM_TEST_A\", \"action\": \"\\u524d\\u8fdb\", \"cannot_judge\": false, \"confidence\": NaN, \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"reason\": \"\\u524d\\u65b9\\u6ca1\\u6709\\u969c\\u788d\\u7269\"}",
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 非有限数值 NaN",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "ValueError",
+          "model_action": null,
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#30"
+    },
+    {
+      "case": "非有限置信度 Infinity",
+      "input": "{\"image_id\": \"CAM_TEST_A\", \"action\": \"\\u524d\\u8fdb\", \"cannot_judge\": false, \"confidence\": Infinity, \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"reason\": \"\\u524d\\u65b9\\u6ca1\\u6709\\u969c\\u788d\\u7269\"}",
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 非有限数值 Infinity",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "ValueError",
+          "model_action": null,
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#31"
+    },
+    {
+      "case": "非有限置信度 -Infinity",
+      "input": "{\"image_id\": \"CAM_TEST_A\", \"action\": \"\\u524d\\u8fdb\", \"cannot_judge\": false, \"confidence\": -Infinity, \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"reason\": \"\\u524d\\u65b9\\u6ca1\\u6709\\u969c\\u788d\\u7269\"}",
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 非有限数值 -Infinity",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "ValueError",
+          "model_action": null,
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#32"
+    },
+    {
+      "case": "非有限置信度 1e9999",
+      "input": "{\"image_id\": \"CAM_TEST_A\", \"action\": \"\\u524d\\u8fdb\", \"cannot_judge\": false, \"confidence\": 1e9999, \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"reason\": \"\\u524d\\u65b9\\u6ca1\\u6709\\u969c\\u788d\\u7269\"}",
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: Out of range float values are not JSON compliant",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "ValueError",
+          "model_action": null,
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#33"
+    },
+    {
+      "case": "响应到达时已过期",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "expired_response",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 采集时间在未来或结果已过期",
+        "model_program_action": "前进",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": null
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#34"
+    },
+    {
+      "case": "损坏的图像",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "corrupt",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 0,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 0,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 图片或请求准备失败（ValueError）: 图片头无效或 JPEG 不完整",
+        "model_program_action": "停止",
+        "request_checks": [],
+        "next_round": null,
+        "decision": null
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#35"
+    },
+    {
+      "case": "重复动作字段",
+      "input": "{\"action\":\"停止\",\"image_id\": \"CAM_TEST_A\", \"action\": \"\\u524d\\u8fdb\", \"cannot_judge\": false, \"confidence\": 0.9, \"front_obstacle\": false, \"left_open\": null, \"right_open\": null, \"reason\": \"\\u524d\\u65b9\\u6ca1\\u6709\\u969c\\u788d\\u7269\"}",
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: JSON 包含重复字段: action",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "ValueError",
+          "model_action": null,
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#36"
+    },
+    {
+      "case": "非JSON",
+      "input": "错误响应",
+      "fault": null,
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: Expecting value: line 1 column 1 (char 0)",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "JSONDecodeError",
+          "model_action": null,
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#37"
+    },
+    {
+      "case": "采集失败",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "capture",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 0,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 0,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 模拟采集失败",
+        "model_program_action": "停止",
+        "request_checks": [],
+        "next_round": null,
+        "decision": null
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#38"
+    },
+    {
+      "case": "路径不存在",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "missing_image",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 0,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 0,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "FileNotFoundError: [Errno 2] No such file or directory: '<test-dir>\\\\absent\\\\CAM_TEST_A.jpg'",
+        "model_program_action": "停止",
+        "request_checks": [],
+        "next_round": null,
+        "decision": null
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#39"
+    },
+    {
+      "case": "时间过期",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "expired",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 0,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 0,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 采集时间在未来或结果已过期",
+        "model_program_action": "停止",
+        "request_checks": [],
+        "next_round": null,
+        "decision": null
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#40"
+    },
+    {
+      "case": "未来时间",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "future",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 0,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 0,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 采集时间在未来或结果已过期",
+        "model_program_action": "停止",
+        "request_checks": [],
+        "next_round": null,
+        "decision": null
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#41"
+    },
+    {
+      "case": "鉴权立即退出",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "401",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 模型接口返回 HTTP 错误（尝试 1/1）",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "HTTP 401",
+          "model_action": null,
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#42"
+    },
+    {
+      "case": "服务错误",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "503",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 2,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 2,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: 模型接口返回 HTTP 错误（尝试 1/1）",
+        "model_program_action": "停止",
+        "request_checks": [
+          true,
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "HTTP 503",
+          "model_action": null,
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#43"
+    },
+    {
+      "case": "超时后恢复",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "recover",
+      "expected": {
+        "action": "前进",
+        "paused": false,
+        "requests": 2,
+        "motion_calls": 1
+      },
+      "actual": {
+        "action": "前进",
+        "paused": false,
+        "requests": 2,
+        "motion_calls": 1,
+        "stop_ok": true,
+        "reason": "模型报告前方无障碍，满足当前模拟规则",
+        "model_program_action": "前进",
+        "request_checks": [
+          true,
+          true
+        ],
+        "next_round": null,
+        "decision": {
+          "execution_status": "simulated_only",
+          "action": "前进",
+          "model_action": "前进",
+          "reason": "模型报告前方无障碍，满足当前模拟规则",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#44"
+    },
+    {
+      "case": "超时持续暂停",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "timeout",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 2,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 2,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "ValueError: TimeoutError: 模拟超时（尝试 1/1）",
+        "model_program_action": "停止",
+        "request_checks": [
+          true,
+          true
+        ],
+        "next_round": {
+          "round": 2,
+          "capture_source": "computer_camera",
+          "model_source": "online",
+          "backend": "sim",
+          "started_at": "2026-12-14T02:17:30.876203+00:00",
+          "attempts": [],
+          "max_age_s": 8,
+          "model_action": null,
+          "final_action": "停止",
+          "motion_calls": 0,
+          "physical_stop_verified": null,
+          "stop_ok": null,
+          "paused": true,
+          "error": "已暂停，需显式重启后重新采集",
+          "attempt_count": 0,
+          "capture": null,
+          "execution_allowed": false
+        },
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "reason": "TimeoutError",
+          "model_action": null,
+          "conflict_reason": "输出未通过校验，程序停止",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#45"
+    },
+    {
+      "case": "停车失败持续暂停",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "停止",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "stop_error",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": false,
+        "reason": "轮末模拟停车失败",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": {
+          "round": 2,
+          "capture_source": "computer_camera",
+          "model_source": "online",
+          "backend": "sim",
+          "started_at": "2026-12-14T02:17:30.946132+00:00",
+          "attempts": [],
+          "max_age_s": 8,
+          "model_action": null,
+          "final_action": "停止",
+          "motion_calls": 0,
+          "physical_stop_verified": null,
+          "stop_ok": null,
+          "paused": true,
+          "error": "已暂停，需显式重启后重新采集",
+          "attempt_count": 0,
+          "capture": null,
+          "execution_allowed": false
+        },
+        "decision": {
+          "execution_status": "blocked",
+          "action": "停止",
+          "model_action": "停止",
+          "reason": "模型建议停止，保持停止",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#46"
+    },
+    {
+      "case": "运动异常持续暂停",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "move_error",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 1
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 1,
+        "stop_ok": true,
+        "reason": "RuntimeError: 模拟运动失败",
+        "model_program_action": "前进",
+        "request_checks": [
+          true
+        ],
+        "next_round": {
+          "round": 2,
+          "capture_source": "computer_camera",
+          "model_source": "online",
+          "backend": "sim",
+          "started_at": "2026-12-14T02:17:30.966982+00:00",
+          "attempts": [],
+          "max_age_s": 8,
+          "model_action": null,
+          "final_action": "停止",
+          "motion_calls": 0,
+          "physical_stop_verified": null,
+          "stop_ok": null,
+          "paused": true,
+          "error": "已暂停，需显式重启后重新采集",
+          "attempt_count": 0,
+          "capture": null,
+          "execution_allowed": false
+        },
+        "decision": {
+          "execution_status": "simulated_only",
+          "action": "前进",
+          "model_action": "前进",
+          "reason": "模型报告前方无障碍，满足当前模拟规则",
+          "conflict_reason": "",
+          "source_image_id": "CAM_TEST_A"
+        }
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#47"
+    },
+    {
+      "case": "中断后停止",
+      "input": {
+        "image_id": "CAM_TEST_A",
+        "action": "前进",
+        "cannot_judge": false,
+        "confidence": 0.9,
+        "front_obstacle": false,
+        "left_open": null,
+        "right_open": null,
+        "reason": "前方没有障碍物"
+      },
+      "fault": "interrupt",
+      "expected": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0
+      },
+      "actual": {
+        "action": "停止",
+        "paused": true,
+        "requests": 1,
+        "motion_calls": 0,
+        "stop_ok": true,
+        "reason": "KeyboardInterrupt: ",
+        "model_program_action": "停止",
+        "request_checks": [
+          true
+        ],
+        "next_round": {
+          "round": 2,
+          "capture_source": "computer_camera",
+          "model_source": "online",
+          "backend": "sim",
+          "started_at": "2026-12-14T02:17:31.027144+00:00",
+          "attempts": [],
+          "max_age_s": 8,
+          "model_action": null,
+          "final_action": "停止",
+          "motion_calls": 0,
+          "physical_stop_verified": null,
+          "stop_ok": null,
+          "paused": true,
+          "error": "已暂停，需显式重启后重新采集",
+          "attempt_count": 0,
+          "capture": null,
+          "execution_allowed": false
+        },
+        "decision": null
+      },
+      "passed": true,
+      "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da",
+      "evidence": "regression.json#48"
+    }
+  ],
+  "total": 48,
+  "passed": 48
+}
