@@ -224,3 +224,7 @@ __marimo__/
 
 # Local output from the week 2 replay and acceptance scripts
 /core/week2/logs/
+
+# Local desktop runs and private camera frames
+/local_runs/
+/model/week3.local.json

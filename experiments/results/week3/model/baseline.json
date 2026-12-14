@@ -1,0 +1,63 @@
+{
+  "code_version": "0672b7d4658744f5997dbe6e7f89457ec449cbd9",
+  "python": "3.10.22",
+  "isolated": true,
+  "pip": "26.3.1",
+  "opencv": "5.1.0",
+  "tests": {
+    "unit": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "model",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_action_type_is_checked_before_membership (test_vision_action_checker.ContractTests) ... ok\ntest_cannot_judge_must_stop (test_vision_action_checker.ContractTests) ... ok\ntest_code_fence_is_allowed (test_vision_action_checker.ContractTests) ... ok\ntest_confidence_range_is_checked (test_vision_action_checker.ContractTests) ... ok\ntest_image_id_mismatch (test_vision_action_checker.ContractTests) ... ok\ntest_invalid_action (test_vision_action_checker.ContractTests) ... ok\ntest_missing_field (test_vision_action_checker.ContractTests) ... ok\ntest_negative_obstacle_phrase_allows_forward (test_vision_action_checker.ContractTests) ... ok\ntest_observation_type_is_checked (test_vision_action_checker.ContractTests) ... ok\ntest_policy_forward (test_vision_action_checker.ContractTests) ... ok\ntest_policy_low_confidence_stops (test_vision_action_checker.ContractTests) ... ok\ntest_policy_turn (test_vision_action_checker.ContractTests) ... ok\ntest_strict_json_rejects_extra_text (test_vision_action_checker.ContractTests) ... ok\ntest_uncertain_forward_is_rejected (test_vision_action_checker.ContractTests) ... ok\ntest_valid_result (test_vision_action_checker.ContractTests) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.002s\n\nOK",
+      "passed": true
+    },
+    "exceptions": {
+      "command": [
+        "python",
+        "model/验收测试.py"
+      ],
+      "exit_code": 0,
+      "output": "13/13",
+      "passed": true
+    },
+    "policy": {
+      "command": [
+        "python",
+        "model/新增策略测试.py"
+      ],
+      "exit_code": 0,
+      "output": "7/7",
+      "passed": true
+    },
+    "reject_real": {
+      "command": [
+        "python",
+        "main.py",
+        "--backend",
+        "real"
+      ],
+      "exit_code": 2,
+      "output": "usage: main.py [-h] [--sample-online | --camera] [--config CONFIG]\n               [--output OUTPUT] [--backend {sim}]\nmain.py: error: argument --backend: invalid choice: 'real' (choose from 'sim')",
+      "passed": true
+    },
+    "deps": {
+      "command": [
+        "python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "output": "No broken requirements found.",
+      "passed": true
+    }
+  }
+}

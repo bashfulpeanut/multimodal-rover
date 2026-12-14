@@ -23,7 +23,7 @@ class ContractTests(unittest.TestCase):
     def test_uncertain_forward_is_rejected(self): self.assertTrue(validate_result(result(front_obstacle=False, action="前进", cannot_judge=False, reason="通路无法确认，应停止"), "01"))
     def test_policy_forward(self): self.assertEqual(derive_program_action(result(front_obstacle=False, action="前进", reason="前方没有障碍", confidence=0.9, cannot_judge=False))["program_action"], "前进")
     def test_policy_turn(self): self.assertEqual(derive_program_action(result(front_obstacle=True, left_open=False, right_open=True, action="右转", reason="右侧开阔", confidence=0.9, cannot_judge=False))["program_action"], "右转")
-    def test_policy_low_confidence_stops(self): self.assertFalse(derive_program_action(result(front_obstacle=False, confidence=0.59, cannot_judge=False), threshold=0.60)["execution_allowed"])
+    def test_policy_low_confidence_stops(self): self.assertFalse(derive_program_action(result(front_obstacle=False, action="前进", reason="前方开阔", confidence=0.59, cannot_judge=False), threshold=0.60)["execution_allowed"])
     def test_strict_json_rejects_extra_text(self):
         with self.assertRaises(ValueError): json_object_from_text("说明文字 {\"image_id\":\"01\"}")
     def test_code_fence_is_allowed(self): self.assertEqual(json_object_from_text('```json\n{"image_id":"01"}\n```')["image_id"], "01")
