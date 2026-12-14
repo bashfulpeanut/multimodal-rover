@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "method": "按图号、批次和超链接检查本地版本库，未代填人工签名。",
+  "workbook": "docs/week3/第三周旧图01-05核对表.xlsx",
+  "sha256": "63fa655ec67e8153dd81b224b1e2661ed574acaee454cde012e1ec5fbabc0c70",
+  "sheet": "旧图核对",
+  "source_identical": true,
+  "original_image_links_checked": 5,
+  "matched_log_rows": 10,
+  "fields": [
+    "图片编号",
+    "批次日期",
+    "前方有障碍、左侧开阔、右侧开阔",
+    "模型建议",
+    "程序输出",
+    "规则结果及原因",
+    "有效性",
+    "模拟放行"
+  ],
+  "review_status": "人工核对人和核对日期待本人确认",
+  "code_version": "5744c7e6890b376e1a4b309b81bf988cefa053da"
+}
