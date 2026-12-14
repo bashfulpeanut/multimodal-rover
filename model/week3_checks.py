@@ -67,7 +67,7 @@ def check(folder):
 
         with patch("main.datetime", wraps=datetime) as clock, \
              patch.dict("os.environ", {cfg["api_key_env"]: "offline-test"}), \
-             patch("main.capture_image", return_value=cap) as camera, \
+             patch("main.capture_for_round", return_value=cap) as camera, \
              patch("urllib.request.urlopen", side_effect=respond) as network, \
              patch("main.call_model", wraps=call_model) as model, \
              patch.object(app.controller, "move", wraps=app.controller.move) as move, \
@@ -113,7 +113,7 @@ def check(folder):
             results.append(dict(case=name, input=data, fault=fault or ("stop_error" if stop_error else None),
                                 expected=dict(action=expected, paused=paused, requests=calls, motion_calls=target_calls),
                                 actual=dict(action=row["final_action"], paused=row["paused"], requests=network.call_count,
-                                            motion_calls=actual_calls, stop_ok=row["stop_ok"], reason=row["error"] or row["decision"]["reason"],
+                                            motion_calls=actual_calls, stop_ok=row["stop_ok"], reason=(row["error"] or row["decision"]["reason"]).replace(repr(str(folder))[1:-1], "<test-dir>").replace(str(folder), "<test-dir>"),
                                             model_program_action=model_action, request_checks=request_checks,
                                             next_round=next_row, decision=row.get("decision")),
                                 passed=ok, code_version=version, evidence="regression.json#"+str(len(results)+1)))

@@ -7,12 +7,12 @@ import json
 import math
 import os
 import sys
+import subprocess
 import time
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from camera.capture import capture_image
 from model.vision_action_checker import call_model, json_object_from_text, derive_program_action, validate_result
 from model.simulate_pipeline import gate
 
@@ -31,7 +31,8 @@ def settings(path=CONFIG):
     cfg = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     if cfg["backend"] != "sim":
         raise ValueError("仅允许 sim")
-    for field in ("timeout_s", "max_age_s", "duration_s", "confidence_threshold"):
+    cfg.setdefault("capture_timeout_s", 15)
+    for field in ("capture_timeout_s", "timeout_s", "max_age_s", "duration_s", "confidence_threshold"):
         v = cfg[field]
         if type(v) not in (int, float) or not math.isfinite(v):
             raise ValueError(field)
@@ -44,6 +45,39 @@ def settings(path=CONFIG):
     if type(cfg["camera_index"]) is not int or cfg["camera_index"] < 0:
         raise ValueError("camera_index")
     return cfg
+
+
+def capture_for_round(camera_index, output_dir, timeout_seconds=15):
+    """每轮只启动一次采集，stdout 为单个 JSON，stderr 为倒计时或诊断。"""
+    folder = Path(output_dir).resolve()
+    command = [sys.executable, "-X", "utf8", str(ROOT / "camera/capture.py"),
+               "--camera-index", str(camera_index), "--output-dir", str(folder)]
+    try:
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, encoding="utf-8",
+                                timeout=timeout_seconds)
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f"采集超时（{timeout_seconds} 秒）") from exc
+    except (OSError, UnicodeError) as exc:
+        raise RuntimeError(f"采集脚本调用失败（{type(exc).__name__}）") from exc
+    try:
+        cap = json.loads(result.stdout)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"采集脚本未返回有效 JSON（退出码 {result.returncode}）"
+                           f" {result.stderr.strip()[-300:]}") from exc
+    if not isinstance(cap, dict):
+        raise RuntimeError("采集结果应为 JSON 对象")
+    if result.returncode != 0 or cap.get("ok") is not True or cap.get("error"):
+        raise RuntimeError(cap.get("error") or f"采集失败（退出码 {result.returncode}）")
+    for key in ("image_id", "image_path", "captured_at"):
+        if not isinstance(cap.get(key), str) or not cap[key].strip():
+            raise RuntimeError(f"采集结果缺少有效的 {key}")
+    path = (ROOT / cap["image_path"]).resolve()
+    if path.parent != folder or path.suffix.lower() != ".jpg" or path.stem != cap["image_id"]:
+        raise RuntimeError("图片不属于本批次或编号与 JPG 文件名不符")
+    if not path.is_file():
+        raise RuntimeError("采集结果对应的 JPG 文件不存在")
+    cap["image_path"] = str(path)
+    return cap
 
 
 def age(capture, cfg):
@@ -98,6 +132,7 @@ class Desktop:
                            timeout=cfg["timeout_s"], retries=1,
                            confidence_threshold=cfg["confidence_threshold"])
             record = asdict(r)
+            record["captured_at"] = cap["captured_at"]
             log["attempts"].append(record)
             log["model_action"] = (r.parsed or {}).get("action")
             if r.image_id != cap["image_id"] or Path(r.image_path) != path:
@@ -118,7 +153,8 @@ class Desktop:
                    started_at=datetime.now(timezone.utc).isoformat(), attempts=[],
                    max_age_s=cfg["max_age_s"] if live else None, model_action=None,
                    final_action="停止", motion_calls=0, physical_stop_verified=None,
-                   stop_ok=None, paused=self.paused, error=None)
+                   stop_ok=None, paused=self.paused, error=None, attempt_count=0,
+                   capture=None, execution_allowed=False)
         if sample:
             log.update(capture_source="repository_sample", model_source="online")
         if self.paused:
@@ -135,7 +171,17 @@ class Desktop:
                 cap = dict(ok=True, image_id="sample_capture", image_path="camera/sample_capture.jpg",
                            captured_at=None)
             elif live:
-                cap = capture_image(cfg["camera_index"], output_dir=folder)
+                log["camera_index"] = cfg["camera_index"]
+                log["capture_timeout_s"] = cfg["capture_timeout_s"]
+                capture_start = time.monotonic()
+                try:
+                    cap = capture_for_round(cfg["camera_index"], folder, cfg["capture_timeout_s"])
+                except RuntimeError as exc:
+                    log["capture"] = dict(ok=False, image_id=None, image_path=None,
+                                          captured_at=None, error=str(exc))
+                    raise
+                finally:
+                    log["capture_elapsed_ms"] = round((time.monotonic() - capture_start) * 1000)
             else:
                 cap = dict(ok=True, image_id=replay["image_id"], image_path=replay["image_path"],
                            captured_at=replay.get("captured_at"))
@@ -199,6 +245,39 @@ class Desktop:
             self.controller.transport.close()
 
 
+def code_version():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                       stderr=subprocess.DEVNULL, text=True, timeout=3).strip()
+    except (OSError, subprocess.SubprocessError):
+        return "未知"
+
+
+def append_index(folder, row):
+    """逐轮生成与小组记录同列的本机索引。失败行也保留，回放和样图不填入。"""
+    if row["capture_source"] != "computer_camera" or row["model_source"] != "online":
+        return
+    cap = row["capture"] or {}
+    attempts = row["attempts"]
+    def location(record):
+        return " / ".join(str(record.get(k) or "未记录") for k in ("image_id", "image_path"))
+
+    inputs = "；".join(location(r) for r in attempts) or "未调用"
+    result = row["error"] or row["decision"]["reason"]
+    values = [row["round"], cap.get("image_id"), cap.get("captured_at"), cap.get("image_path"),
+              inputs, f'{row["model_action"] or "未返回"} / {row["final_action"]}',
+              f'{row["motion_calls"]} / {row["stop_ok"]}',
+              f'[第 {row["round"]} 行](rounds.jsonl) {result}']
+    with (folder / "新图索引.md").open("a", encoding="utf-8") as f:
+        if f.tell() == 0:
+            f.write(f"# 电脑摄像头联调记录\n\n代码提交 {row.get('code_version', '未知')}。模拟控制。停车结果仅表示软件返回，实车停轮未验证。\n\n"
+                    "| 轮次 | 图片编号 | 原始采集时间（含时区） | 照片路径 | 模型记录编号及输入路径 | 原始建议／最终动作 | 模拟运动次数／停车结果 | 日志路径与结论 |\n"
+                    "|---|---|---|---|---|---|---|---|\n")
+        cells = [str(v if v is not None else "未记录").replace("|", r"\|").replace("\n", " ").replace("\r", " ")
+                 for v in values]
+        f.write("| " + " | ".join(cells) + " |\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group()
@@ -212,18 +291,23 @@ def main():
     if (args.camera or args.sample_online) and not os.getenv(cfg["api_key_env"]):
         parser.error("缺少模型密钥，未启动采集")
     history = [] if args.camera or args.sample_online else json.loads(HISTORY.read_text(encoding="utf-8"))["records"][:3]
-    folder = args.output / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    folder = args.output.resolve() / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     folder.mkdir(parents=True)
-    print(folder)
+    print(folder, flush=True)
+    version = code_version()
     app = Desktop(cfg)
     try:
         with (folder / "rounds.jsonl").open("x", encoding="utf-8") as stream:
             for i in range(1 if args.sample_online else 3):
                 row = app.run_round(i + 1, folder, replay=history[i] if history else None,
                                     sample=args.sample_online)
+                row["code_version"] = version
                 stream.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
                 stream.flush()
-                print(i+1, row.get("capture", {}).get("image_id"), row["final_action"], row["error"])
+                if args.camera:
+                    append_index(folder, row)
+                print(i+1, (row.get("capture") or {}).get("image_id"), row["final_action"],
+                      row["error"], flush=True)
                 if app.paused:
                     return 1
     finally:
